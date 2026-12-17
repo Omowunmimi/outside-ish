@@ -1,7 +1,7 @@
 // Outsideish service worker.
 // Pages: network first, so a new deploy shows up on the next visit; the cached copy is used offline.
 // Icons and fonts: cache first. Bump VERSION whenever index.html or the assets change.
-const VERSION = 'outsideish-v4-2026-12-17';
+const VERSION = 'outsideish-v5-2026-12-17';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/icon-maskable-512.png', '/assets/apple-touch-icon.png', '/assets/icon-32.png'];
 const FONTS = 'outsideish-fonts';
 
@@ -10,9 +10,15 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('outsideish-') && k !== VERSION && k !== FONTS).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  // Delete old caches. If this replaces the first Outsideish build (whose worker served
+  // pages from cache forever), reload open tabs so they pick up the new app straight away.
+  e.waitUntil(caches.keys().then(keys => {
+    const old = keys.filter(k => k.startsWith('outsideish-') && k !== VERSION && k !== FONTS);
+    const legacy = old.some(k => k.startsWith('outsideish-clean-shell'));
+    return Promise.all(old.map(k => caches.delete(k)))
+      .then(() => self.clients.claim())
+      .then(() => legacy ? self.clients.matchAll({type: 'window'}).then(cs => cs.forEach(c => c.navigate(c.url).catch(() => {}))) : null);
+  }));
 });
 
 self.addEventListener('fetch', e => {

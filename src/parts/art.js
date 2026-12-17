@@ -214,6 +214,17 @@ name(){const W=390,H=380;let g=sky(W,H,'#FFD9B8','#FFF6EE','nm');
   g+=person(232,318,1.05,{seed:'nmp',hair:'braids',top:C.m,bot:C.i,wave:true,bag:C.teal});
   g+=palm(70,318,150,1,12)+stall(345,322,.62,C.teal,C.m)+keke(40,360,.55,true);
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`},
+street(){const W=1600,H=250,base=196;const r=rng('dkstreet');let g='';
+  g+=skyline(W,150,'#F3DCCB','dks')+cloud(220,26,.8)+cloud(980,14,.7)+cloud(1380,40,.6);
+  let x=-20;const walls=['#F6E3C6','#F3C4C0','#E8C27A','#CFE5E8','#FFF1DE','#F4B48A','#E9D6CF'];const signs=['BUKA','BOOKS','SUYA','HUB','PHONES','','',''];let k=0;
+  while(x<W){const w=90+r()*80,h=70+r()*90;if(k%4===2){g+=palm(x+30,base,110+r()*30,.85,r()<.5?-8:8);x+=60;k++;continue}
+    g+=bldg(x,base,w,h,{seed:'dk'+k,roof:pick(r,['flat','pitch','parapet']),wall:pick(r,walls),awn:pick(r,[C.t,C.teal,C.m,C.rose]),sign:pick(r,signs)});x+=w+6;k++}
+  g+=bunting(120,640,112,[C.t,C.m,C.teal,C.w])+bunting(900,1420,104,[C.m,C.rose,C.teal,C.w]);
+  g+=R(0,base,W,10,'#EADFD1')+R(0,base+10,W,H-base-10,'#DDD2C2');for(let xx=20;xx<W;xx+=70)g+=R(xx,base+30,34,4,'#fff',2,'opacity=".8"');
+  for(let i=0;i<14;i++){const px=40+i*112+r()*40;g+=person(px,base+4,.62,{seed:'dp'+i,wave:i%3===0})}
+  for(let i=0;i<5;i++)g+=stall(180+i*300+r()*60,base+6,.62,pick(r,[C.t,C.teal,C.m]),C.w);
+  g+=`<g class="dkbus">${danfo(0,base+46,.62,{conductor:true})}</g><g class="dkkeke">${keke(0,base+40,.6,true)}</g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`},
 desktop(){const W=520,H=360;let g=sky(W,H,'#BFE5EA','#FFF6EE','dk');
   g+=cloud(40,40,.8)+cloud(380,60,.6)+sun(450,70,24);
   g+=skyline(W,230,'#E5D2C2','dks')+R(0,230,W,40,C.walk)+R(0,270,W,90,'#D9CDBD');

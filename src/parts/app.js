@@ -20,6 +20,8 @@ const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);retu
 function windows(){const d=new Date(TODAY+'T12:00'),wd=d.getDay();const sat=wd===6?TODAY:wd===0?addDays(TODAY,-1):addDays(TODAY,6-wd);const nextMon=addDays(TODAY,((8-wd)%7)||7);return {today:[TODAY,TODAY],weekend:[sat,addDays(sat,1)],next:[nextMon,addDays(nextMon,6)]}}
 const inWin=(o,w)=>!o.eventId||(EV[o.eventId].start<=w[1]&&EV[o.eventId].end>=w[0]);
 const BIG=['ev-dettyfest','ev-flytime'];
+const SITE='https://outside-ish.vercel.app/';
+const MOODSCENE={chill:'lagoon',hungry:'amala',broke:'park',curious:'museum',social:'city',party:'concert',date:'strings',active:'stadium',soft:'boat'};
 const BIGX=['ev-dettyfest','ev-flytime','ev-etiosa'];
 function banners(){const out=[];
   EVENTS.filter(e=>BIGX.includes(e.id)&&e.start<=addDays(TODAY,1)&&e.end>=TODAY).forEach(e=>out.push({k:'Heads-up · '+(e.start>TODAY?'from tomorrow':'on now'),icon:'alert',t:e.name,p:`Busy roads near ${e.where.split(',').pop().trim()}. Leave extra time.`,ev:e.id}));
@@ -81,10 +83,10 @@ function render(anim){
 }
 const backBtn=`<button class="ibtn" data-back aria-label="Back">${ic('back',22)}</button>`;
 function wireBack(el){$$('[data-back]',el).forEach(b=>b.onclick=back)}
-function updateRunbar(){const rb=$('#runbar');const top=R0.stack[R0.stack.length-1];const show=S.run&&!SHARED&&!(top&&top.kind==='run');rb.hidden=!show;$('#app').style.setProperty('--rb',show?'86px':'0px');
+function updateRunbar(){const rb=$('#runbar');const top=R0.stack[R0.stack.length-1];const show=S.run&&!SHARED&&!(top&&top.kind==='run');rb.hidden=!show;$('#app').style.setProperty('--rb',show?'88px':'0px');
   if(show){const r=S.run,n=r.plan.stops.length,ix=Math.min(r.ix,n-1),pct=n>1?ix/(n-1)*100:0,cur=stopInfo(r.plan.stops[ix]);const prev=rb.dataset.pct!==undefined?+rb.dataset.pct:pct;rb.dataset.pct=pct;
     const bus=`<svg viewBox="0 0 44 26" aria-hidden="true"><ellipse cx="22" cy="24" rx="18" ry="2" fill="#2A1C16" opacity=".15"/><rect x="3" y="4" width="38" height="16" rx="5" fill="#F5B700"/><rect x="3" y="12" width="38" height="3" fill="#2A1C16"/><rect x="7" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="15" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="23" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="32" y="6" width="7" height="6" rx="1.5" fill="#BFE3EA"/><rect x="8" y="1" width="16" height="3" rx="1" fill="#B8462F"/><g class="whl"><circle cx="12" cy="20" r="3.6" fill="#2A1C16"/><circle cx="12" cy="20" r="1.3" fill="#C9C2B8"/></g><g class="whl"><circle cx="33" cy="20" r="3.6" fill="#2A1C16"/><circle cx="33" cy="20" r="1.3" fill="#C9C2B8"/></g></svg>`;
-    rb.innerHTML=`<div class="rbtop"><span><b>${esc(r.plan.name)}</b><small>Stop ${ix+1} of ${n} · ${esc(cur.name)}</small></span><button class="btn sm pri" id="rbGo">Continue</button></div><div class="rbroad" aria-hidden="true"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${r.plan.stops.map((s,k)=>`<i class="rs${k<ix||r.done.includes(k)?' on':''}${k===ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${prev}%">${bus}</span></div>`;
+    rb.innerHTML=`<div class="rbroad" aria-hidden="true"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${r.plan.stops.map((s,k)=>`<i class="rs${k<ix||r.done.includes(k)?' on':''}${k===ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${prev}%">${bus}</span></div><div class="rbtop"><span><b>${esc(r.plan.name)}</b><small>Stop ${ix+1} of ${n} · ${esc(cur.name)}</small></span><button class="btn sm pri" id="rbGo">Continue</button></div>`;
     const b=$('.rbus',rb);if(prev!==pct)requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.left=pct+'%'));
     $('#rbGo').onclick=()=>go('run')}}
 
@@ -110,13 +112,13 @@ function renderDiscover(){
   <div class="sh"><h2>Plans to steal</h2><button class="btn sm ghost" id="seeAll">See all ${outs.length}</button></div>
   <div class="pad stag">${outs.slice(0,4).map((o,i)=>prc(o).replace('<button class="prc"',`<button style="--i:${i}" class="prc"`)).join('')}</div>
   <div class="sh"><h2>Happening in Lagos</h2></div>
-  <div class="car">${EVENTS.filter(e=>e.end>=TODAY).sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0).slice(0,12).map(e=>`<button class="tc tce" data-ev="${e.id}"><span class="art">${outingArt({id:e.id,scene:e.kind||'party'})}<span class="dchip">${esc(evBadge({eventId:e.id}))}</span></span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.where)}</small></span></button>`).join('')}</div>
+  <div class="car evc">${EVENTS.filter(e=>e.end>=TODAY).sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0).slice(0,12).map(e=>`<button class="tc tce" data-ev="${e.id}"><span class="art">${outingArt({id:e.id,scene:e.kind||'party'})}<span class="dchip">${esc(evBadge({eventId:e.id}))}</span></span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.where)}</small></span></button>`).join('')}</div>
   <div class="sh"><h2>Neighbourhoods</h2></div>
   <div class="car">${HOODS.filter(h=>!h.hidden).map(h=>`<button class="tc" data-hood="${h.id}"><span class="art">${hoodArt(h.id)}</span><span class="tx"><b>${h.name}</b><small>${esc(h.line)}</small></span></button>`).join('')}</div>
   <div class="sh"><h2>Worth leaving the house for</h2></div>
   <div class="car">${picks.map(tcPlace).join('')}</div>
   <div class="foot"><p class="note">${ic('info',20)}<span>Every place here is real, with links on its page. Spend and time are our estimates, not prices. Last checked ${CHECKED}.</span></p></div>`;
-  $('#avaBtn').onclick=()=>go(S.name?'profile':'name');
+  $('#avaBtn').onclick=()=>go('profile');
   $('#sOpen').onclick=()=>go('search');
   $('#eSurp').onclick=()=>go('surprise',{seed:Date.now()});
   $('#eMake').onclick=()=>go('plan');
@@ -144,7 +146,7 @@ PAGES.all=(el,st)=>{const f=st.f||'all';const W=windows();const F=[['all','All']
   wireBack(el);wirePlanCards(el);$$('[data-f]',el).forEach(b=>b.onclick=()=>{st.f=b.dataset.f;render(false)})};
 PAGES.mood=(el,{id})=>{const m=MD[id];const list=liveOutings().filter(o=>o.moods.includes(id));
   el.innerHTML=`<div class="top">${backBtn}<h1>${esc(m.name)}</h1></div>
-  <div class="mhero" style="background:${MOODBG[id]}">${ic(id,58)}<div><h1>For a ${esc(m.name.toLowerCase())} day</h1><p>${esc(m.line)}. ${list.length} plan${list.length===1?'':'s'} that fit.</p></div></div>
+  <div class="mban">${outingArt({id:'mood-'+id,scene:MOODSCENE[id]||'city'})}<div class="mbtx"><span class="mbic">${ic(id,30)}</span><div><h1>For a ${esc(m.name.toLowerCase())} day</h1><p>${esc(m.line)} · ${list.length} plan${list.length===1?'':'s'}</p></div></div></div>
   <div class="pad" style="margin-top:16px"><div class="stag">${list.length?list.map((o,i)=>planCard(o,null,i)).join(''):`<p class="note">${ic('info',20)}Nothing written for this vibe yet. Make your own below.</p>`}</div></div>
   <div class="sticky"><button class="btn pri wide" id="ownPlan">${ic('receipt',22)}Make my own plan</button></div>`;
   wireBack(el);wirePlanCards(el);$('#ownPlan',el).onclick=()=>{S.prefs.mood=id;persist();go('plan')}};
@@ -196,7 +198,7 @@ const TIMES=[{id:'short',name:'A couple of hours',max:180},{id:'half',name:'Half
 const BUDGETS=[{id:'b10',name:'Under ₦10k',min:0,max:10000},{id:'b30',name:'₦10k to ₦30k',min:10000,max:30000},{id:'b50',name:'₦30k to ₦50k',min:30000,max:50000},{id:'b100',name:'₦50k to ₦100k',min:50000,max:100000},{id:'b100p',name:'₦100k and up',min:100000,max:1e9},{id:'any',name:'Money no be problem',min:0,max:1e9}];
 PAGES.plan=(el)=>{const p=S.prefs;
   const chipRow=(arr,key,multi,icon)=>`<div class="ochips">${arr.map(x=>`<button class="och${icon?'':' noic'}" data-k="${key}" data-v="${x.id}" aria-pressed="${multi?p[key].includes(x.id):p[key]===x.id}">${icon?ic(x.id,26):''}${esc(x.name)}</button>`).join('')}</div>`;
-  el.innerHTML=`<div class="top">${backBtn}<h1>Make a plan</h1></div><div class="pad">
+  el.innerHTML=`<div class="top">${backBtn}<h1>Make a plan</h1></div><div class="pband" id="pband" aria-hidden="true">${outingArt({id:'pb-'+(p.mood||'none'),scene:p.mood?MOODSCENE[p.mood]:'city'})}</div><div class="pad">
   <p style="margin:0;color:var(--mut)">Answer what you like and skip the rest.</p>
   <div class="pq"><h2>What's the vibe?</h2><p>Pick one, or none.</p>${chipRow(MOODS,'mood',false,true)}</div>
   <div class="pq"><h2>How much time do you have?</h2><p>All day gets you plans with more stops.</p>${chipRow(TIMES,'time')}</div>
@@ -205,7 +207,7 @@ PAGES.plan=(el)=>{const p=S.prefs;
   <div class="pq"><h2>Starting from</h2><p>We'll lean towards plans on the same side of the lagoon. No GPS, no distances.</p>${chipRow(HOODS.filter(h=>!h.hidden),'start')}</div>
   </div><div class="sticky"><button class="btn pri wide" id="showPlans">Show me plans</button><button class="btn ghost" id="skipAll" style="align-self:center">Skip all this, surprise me</button></div>`;
   wireBack(el);
-  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const key=b.dataset.k,v=b.dataset.v;if(key==='ints'){p.ints=p.ints.includes(v)?p.ints.filter(x=>x!==v):[...p.ints,v];b.setAttribute('aria-pressed',String(p.ints.includes(v)))}else{p[key]=p[key]===v?null:v;$$(`[data-k="${key}"]`,el).forEach(o=>o.setAttribute('aria-pressed',String(p[key]===o.dataset.v)))}persist()});
+  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const key=b.dataset.k,v=b.dataset.v;if(key==='ints'){p.ints=p.ints.includes(v)?p.ints.filter(x=>x!==v):[...p.ints,v];b.setAttribute('aria-pressed',String(p.ints.includes(v)))}else{p[key]=p[key]===v?null:v;$$(`[data-k="${key}"]`,el).forEach(o=>o.setAttribute('aria-pressed',String(p[key]===o.dataset.v)))}if(key==='mood'){const pb=$('#pband',el);const nw=document.createElement('div');nw.className='pbl';nw.innerHTML=outingArt({id:'pb-'+(p.mood||'none'),scene:p.mood?MOODSCENE[p.mood]:'city'});pb.appendChild(nw);setTimeout(()=>{while(pb.children.length>1)pb.firstElementChild.remove()},600)}persist()});
   $('#showPlans',el).onclick=()=>go('results');$('#skipAll',el).onclick=()=>go('surprise',{seed:Date.now()})};
 function rank(){const p=S.prefs;const side=p.start?HD[p.start].side:null;
   return liveOutings().map(o=>{const pl=planFromOuting(o),t=totals(pl);const miss=[];let sc=0;
@@ -228,10 +230,10 @@ PAGES.results=(el)=>{const p=S.prefs;const list=rank();const any=p.mood||p.time|
 function zig(flip){let d='M0 '+(flip?0:10);for(let x=0;x<=400;x+=10)d+=`L${x+5} ${flip?10:0}L${x+10} ${flip?0:10}`;d+=flip?'V0Z':'V10Z';return `<svg class="zig" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="#fff"/></svg>`}
 function barcode(seed){const r=rng(seed);let x=0,g='';while(x<196){const w=1+Math.floor(r()*3);g+=R(x,0,w,30,C.i);x+=w+1+Math.floor(r()*3)}return `<svg class="bars" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`}
 function receiptHTML(pl,{edit=false,when,print,saved,stamp}={}){const t=totals(pl);
-  return `<div class="rcpt${print?' print':''}">${zig(false)}<div class="rin">${stamp?stampHTML(stamp):''}<div class="rart">${outingArt(sceneOf(pl))}</div>
+  return `${print?'<div class="printer" aria-hidden="true"><i></i></div>':''}<div class="rcpt${print?' print':''}">${zig(false)}<div class="rin">${stamp?stampHTML(stamp):''}<div class="rart">${outingArt(sceneOf(pl))}</div>
   <div class="rlogo"><b>Outsideish</b><span>${esc(when||('Drafted '+fmtDate(pl.created)))}</span></div><h2>${esc(pl.name)}</h2>
   ${edit?`<div class="editbar">${ic('edit',20)}<span>Drag ${ic('grip',16)} to reorder. Swap, remove or add stops.${saved?' This plan is saved, so changes save straight away.':''}</span></div>`:'<hr class="rule" style="margin:12px 0 0">'}
-  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm sec" data-swap="${ix}">${ic('swap',18)}Swap</button><button class="btn sm sec" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
+  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}" style="--i:${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm sec" data-swap="${ix}">${ic('swap',18)}Swap</button><button class="btn sm sec" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
   ${edit?`<button class="addrow" id="addStop"><span class="pl">${ic('add',22)}</span>Add a stop</button>`:''}
   <hr class="rule" style="margin:12px 0 8px">
   <div class="rtot"><span>Est. total per person</span><b>${money(t.spend)}</b></div>
@@ -265,7 +267,7 @@ PAGES.receipt=(el,st)=>{el.classList.add('tint');const pl=st.plan;const isSaved=
 /* sharing: the plan travels in the link itself */
 function shareCode(pl){const o=OUTINGS.findIndex(x=>x.id===pl.base);const parts=pl.stops.filter(s=>!s.custom).map(s=>s.pid?'p'+PLACES.findIndex(p=>p.id===s.pid):'e'+EVENTS.findIndex(e=>e.id===s.event));return 'r-'+(o>-1?'o'+o:'x')+'-'+parts.join('-')}
 function planFromCode(code){const m=/^r-(o\d+|x)-([pe\d-]+)$/.exec(code);if(!m)return null;const o=m[1]==='x'?null:OUTINGS[+m[1].slice(1)];const stops=m[2].split('-').map(t=>{const n=+t.slice(1);if(t[0]==='p'&&PLACES[n])return {pid:PLACES[n].id};if(t[0]==='e'&&EVENTS[n]){const e=EVENTS[n];const src=OUTINGS.flatMap(x=>x.stops).find(s=>s.event===e.id);return {event:e.id,name:src?src.name:e.name,spend:src?src.spend:null,time:src?src.time:[120,180]}}return null}).filter(Boolean);if(!stops.length)return null;return {id:uid(),base:o?o.id:null,name:o?o.name:'A plan from a friend',scene:o?o.scene:'market',hood:o?o.hood:'yaba',moods:o?o.moods:[],stops,created:Date.now()}}
-function openShare(pl){const code=shareCode(pl);const url=location.href.split('#')[0]+'#'+code;const cust=pl.stops.some(s=>s.custom);
+function openShare(pl){const code=shareCode(pl);const url=SITE+'#'+code;const cust=pl.stops.some(s=>s.custom);
   const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">Send this plan</h2><p style="margin:4px 0 0;color:var(--mut)">They'll see the receipt only, and can start it or add it to their own plans.</p><div class="share-url">${esc(url)}</div>${cust?`<p class="note" style="margin-bottom:12px">${ic('info',20)}<span>Your own stops aren't included in the link yet.</span></p>`:''}<button class="btn pri wide" id="cpS">${ic('link',22)}Copy link</button><button class="btn sec wide" id="pvS" style="margin-top:10px">Preview what they'll see</button><p style="font-size:12.5px;color:var(--mut);margin:12px 0 0;text-align:center">On a phone, Share will open your usual share menu.</p>`,{label:'Send this plan'});
   $('#cpS',sh).onclick=async()=>{try{if(navigator.share){try{await navigator.share({title:pl.name,url});toast('Shared.');return}catch(_){}}await navigator.clipboard.writeText(url);toast('Link copied. Paste it anywhere.')}catch(e){const u=$('.share-url',sh);const r=document.createRange();r.selectNodeContents(u);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Copying is blocked here. The link is selected, so copy it yourself.',true)}};
   $('#pvS',sh).onclick=()=>{closeAll();openShared(code)}}
@@ -288,13 +290,16 @@ function openPicker(title,onPick){const sh=sheet(`<h2 style="padding-right:50px;
 /* doing a plan */
 let justDone=-1;
 PAGES.run=(el)=>{const r=S.run;if(!r){el.innerHTML=`<div class="top">${backBtn}<h1>No plan running</h1></div>`;wireBack(el);return}
-  const pl=r.plan;const n=pl.stops.length;
+  const pl=r.plan;const n=pl.stops.length;const pct=n>1?Math.min(r.ix,n-1)/(n-1)*100:0;
+  const bus=`<svg viewBox="0 0 44 26" aria-hidden="true"><ellipse cx="22" cy="24" rx="18" ry="2" fill="#2A1C16" opacity=".15"/><rect x="3" y="4" width="38" height="16" rx="5" fill="#F5B700"/><rect x="3" y="12" width="38" height="3" fill="#2A1C16"/><rect x="7" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="15" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="23" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="32" y="6" width="7" height="6" rx="1.5" fill="#BFE3EA"/><rect x="8" y="1" width="16" height="3" rx="1" fill="#B8462F"/><circle cx="12" cy="20" r="3.6" fill="#2A1C16"/><circle cx="33" cy="20" r="3.6" fill="#2A1C16"/></svg>`;
+  const thumb=i=>i.place?placeArt(i.place):i.ev?outingArt({id:i.ev.id,scene:i.ev.kind||'party'}):outingArt({id:'cu',scene:'city'});
   el.innerHTML=`<div class="top">${backBtn}<h1>${esc(pl.name)}</h1><button class="ibtn" id="rcV" aria-label="View the receipt">${ic('receipt',24)}</button>${onMap(pl)?`<button class="ibtn" id="rcM" aria-label="See this plan on the map">${ic('map',24)}</button>`:''}</div>
-  <div class="pad"><div class="runhead">${outingArt(sceneOf(pl))}</div>
-  <div class="prog" style="margin-top:14px" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r.done.length}" aria-label="Stops done"><i style="width:${r.done.length/n*100}%"></i></div>
-  <ol class="tl">${pl.stops.map((s,ix)=>{const i=stopInfo(s);const st=r.done.includes(ix)?'done':ix===r.ix?'cur':'next';
-    return `<li class="${st}"><span class="dot${ix===justDone?' pop':''}" aria-hidden="true">${st==='done'?ic('check',34):ix+1}</span><div class="blk"><span class="stat">${st==='done'?'Done':st==='cur'?'You are here':'Up next'}${i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3>${st==='cur'?`<p>${esc(i.place?i.place.on:i.sub)}</p><div class="row"><button class="btn pri" id="doneB">Done here</button>${i.place?`<button class="btn sec" data-place="${i.place.id}">Details</button>`:i.ev?`<button class="btn sec" data-ev="${i.ev.id}">Details</button>`:''}</div>`:''}</div></li>`}).join('')}</ol>
-  <button class="btn ghost" id="endRun" style="margin:0 0 30px -8px">Stop this plan</button></div>`;
+  <div class="pad"><div class="runcard"><div class="rcart">${outingArt(sceneOf(pl))}<span class="rchip">Stop ${Math.min(r.ix+1,n)} of ${n}</span>${r.done.length?`<span class="rchip r">${r.done.length} done</span>`:''}</div>
+  <div class="rbroad big" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r.done.length}" aria-label="Stops done"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${pl.stops.map((s,k)=>`<i class="rs${k<r.ix||r.done.includes(k)?' on':''}${k===r.ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${pct}%">${bus}</span></div></div>
+  <ol class="rtl">${pl.stops.map((s,ix)=>{const i=stopInfo(s);const st=r.done.includes(ix)?'done':ix===r.ix?'cur':'next';
+    if(st==='cur')return `<li class="cur"><span class="dot" aria-hidden="true">${ix+1}</span><div class="rcur"><div class="rcth">${thumb(i)}</div><span class="stat">You are here${i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3><p>${esc(i.place?i.place.on:i.sub)}</p><div class="row"><button class="btn pri" id="doneB">Done here</button>${i.place?`<button class="btn sec" data-place="${i.place.id}">Details</button>`:i.ev?`<button class="btn sec" data-ev="${i.ev.id}">Details</button>`:''}</div></div></li>`;
+    return `<li class="${st}"><span class="dot${ix===justDone?' pop':''}" aria-hidden="true">${st==='done'?ic('check',26):ix+1}</span><div class="rrow"><span class="stat">${st==='done'?'Done':ix===r.ix+1?'Up next':'Later'}${st!=='done'&&i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3></div></li>`}).join('')}</ol>
+  <div style="text-align:center"><button class="btn ghost sm" id="endRun" style="margin:6px 0 30px;color:var(--mut)">Stop this plan</button></div></div>`;
   justDone=-1;
   wireBack(el);wireCommon(el);$('#rcV',el).onclick=()=>go('receipt',{plan:pl,mode:'view',when:'Started '+fmtDate(r.started)});
   const rm=$('#rcM',el);if(rm)rm.onclick=()=>showPlanOnMap(pl);
@@ -356,7 +361,7 @@ function wireName(el,done){const i=$('#nmI',el);i.oninput=()=>$('#nmE',el).textC
 PAGES.profile=(el)=>{const plans=S.logs.filter(l=>l.type==='plan').length,pl=S.logs.filter(l=>l.type==='place').length;
   el.innerHTML=`<div class="top">${backBtn}<h1>You</h1></div><div class="pad" style="text-align:center">
   <div class="pava"><span class="ava">${PIC?`<img src="${PIC}" alt="Your picture">`:avatarArt(S.name||'you')}</span><input type="file" id="picI" accept="image/*" class="sr"><label for="picI" aria-label="${PIC?'Change picture':'Add a picture'}">${ic('camera',22)}</label></div>
-  <h2 style="font-size:26px;margin-top:14px">${esc(S.name||'No name yet')}</h2>
+  <h2 style="font-size:26px;margin-top:14px${S.name?'':';color:var(--mut2)'}">${esc(S.name||'Your name')}</h2>
   <div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn sm sec" id="nmEd">${ic('edit',18)}${S.name?'Edit name':'Add your name'}</button>${PIC?`<button class="btn sm sec" id="picX">Remove photo</button>`:''}</div>
   <div class="stats"><div>${ic('receipt',28)}<span><small>Plans done</small><b>${plans}</b></span></div><div>${ic('visited',28)}<span><small>Places visited</small><b>${pl}</b></span></div><div>${ic('saved',28)}<span><small>Plans saved</small><b>${S.savedPlans.length}</b></span></div><div>${ic('library',28)}<span><small>Places saved</small><b>${S.savedPlaces.length}</b></span></div></div>
   <p class="note" style="margin-top:16px;text-align:left">${ic('info',20)}<span>Your name, photo, saves and logs live on this phone only. No account, no sync, no backup.</span></p>
@@ -417,9 +422,9 @@ function initMap(){if(MAP)return;const el=$('#t-explore');el.style.paddingTop='0
   <div class="mres" id="mres" hidden></div>
   <div class="zoom"><button id="zin" aria-label="Zoom in">${ic('plus',22)}</button><button id="zout" aria-label="Zoom out">${ic('minus',22)}</button></div>`;
   const vp=$('#vp'),w=$('#world');MAP={x:0,y:0,z:.4,vp,w};
-  const clamp=()=>{const W=vp.clientWidth,H=vp.clientHeight;const mz=Math.max(W/MAPW,H/MAPH);MAP.z=Math.min(2,Math.max(mz,MAP.z));MAP.x=Math.min(60,Math.max(W-60-MAPW*MAP.z,MAP.x));MAP.y=Math.min(120,Math.max(H*.55-MAPH*MAP.z,MAP.y))};
+  const clamp=()=>{const W=vp.clientWidth,H=vp.clientHeight;const mz=Math.max(W/MAPW,H/MAPH);MAP.z=Math.min(2,Math.max(mz,MAP.z));const sh=!!$('#over .sheet')&&sheetFrom==='map';MAP.x=Math.min(0,Math.max(W-MAPW*MAP.z,MAP.x));MAP.y=Math.min(0,Math.max((sh?H*.45:H)-MAPH*MAP.z,MAP.y))};
   MAP.apply=(anim)=>{clamp();w.style.transition=anim?'transform .45s cubic-bezier(.2,.8,.2,1)':'none';w.style.transform=`translate(${MAP.x}px,${MAP.y}px) scale(${MAP.z})`;w.style.setProperty('--iz',(1/MAP.z).toFixed(4));w.classList.toggle('lbl',MAP.z>=.75)};
-  MAP.zoomAt=(f,cx,cy,anim)=>{const nz=Math.min(2,Math.max(.05,MAP.z*f));const wx=(cx-MAP.x)/MAP.z,wy=(cy-MAP.y)/MAP.z;MAP.z=nz;MAP.x=cx-wx*nz;MAP.y=cy-wy*nz;MAP.apply(anim)};
+  MAP.zoomAt=(f,cx,cy,anim)=>{const nz=Math.min(2,Math.max(.01,MAP.z*f));const wx=(cx-MAP.x)/MAP.z,wy=(cy-MAP.y)/MAP.z;MAP.z=nz;MAP.x=cx-wx*nz;MAP.y=cy-wy*nz;MAP.apply(anim)};
   requestAnimationFrame(()=>{if(!MAP.focused)mapFocus(640,1820,.5)});
   const pts=new Map();let moved=0,start=null,pinch=null;
   vp.addEventListener('pointerdown',e=>{if(e.button>0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;start={x:e.clientX,y:e.clientY,mx:MAP.x,my:MAP.y};if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:MAP.z}}});
@@ -456,7 +461,7 @@ function showPlanOnMap(pl){const ret={tab:R0.tab,stack:R0.stack.slice()};const p
   closeAll();R0.tab='explore';R0.stack=[];render();
   const xs=ps.map(p=>p.map.x),ys=ps.map(p=>p.map.y);const W=MAP.vp.clientWidth,H=MAP.vp.clientHeight;const z=Math.min(.9,Math.max(.12,Math.min((W-90)/(Math.max(...xs)-Math.min(...xs)+1),(H*.4)/(Math.max(...ys)-Math.min(...ys)+1))));
   mapFilter.clear();applyFilter();MAP.z=z;MAP.x=W/2-(Math.min(...xs)+Math.max(...xs))/2*z;MAP.y=H*.26-(Math.min(...ys)+Math.max(...ys))/2*z;MAP.focused=true;MAP.apply(true);
-  const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">${esc(pl.name)}</h2><p style="margin:4px 0 6px;color:var(--mut);font-size:14px">The stops, in order. The map is illustrated and not to scale, so this isn't a route.</p>${pl.stops.map((s,i)=>{const x=stopInfo(s);const on=s.pid&&PL[s.pid].map;return `<button class="mrow" ${on?`data-lp="${s.pid}"`:'disabled'}><span class="pi" style="font-family:var(--head);font-weight:800;color:var(--t)">${i+1}</span><span><h3>${esc(x.name)}</h3><small>${on?'Tap to see it':'Not on the map'}</small></span></button>`}).join('')}<button class="btn pri wide" id="backPlan" style="margin-top:14px">${ic('back',20).replace(C.i,'#fff')}Back to your plan</button>`,{light:true,label:pl.name});
+  const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">${esc(pl.name)}</h2><p style="margin:4px 0 6px;color:var(--mut);font-size:14px">The stops, in order. The map is illustrated and not to scale, so this isn't a route.</p>${pl.stops.map((s,i)=>{const x=stopInfo(s);const on=s.pid&&PL[s.pid].map;return `<button class="mrow" ${on?`data-lp="${s.pid}"`:'disabled'}><span class="pi" style="font-family:var(--head);font-weight:800;color:var(--t)">${i+1}</span><span><h3>${esc(x.name)}</h3><small>${on?'Tap to see it':'Not on the map'}</small></span></button>`}).join('')}<button class="btn sec wide" id="backPlan" style="margin-top:14px">${ic('back',20)}Back to your plan</button>`,{light:true,label:pl.name});
   sheetFrom='map';
   $$('[data-lp]',sh).forEach(b=>b.onclick=()=>{const p=PL[b.dataset.lp];mapFocus(p.map.x,p.map.y,.9);openPlace(p.id,{from:'map'})});
   $('#backPlan',sh).onclick=()=>{closeAll();R0.tab=ret.tab;R0.stack=ret.stack;render(true)}}
@@ -473,10 +478,18 @@ function finishOnb(){S.onboarded=true;if(!persist())toast('Could not save on thi
 
 /* ---------- desktop message ---------- */
 function desktop(show){const d=$('#desk');d.hidden=!show;if(!show){d.innerHTML='';return}
-  d.innerHTML=`${window.OSX_PROD?'':`<button class="btn sec dkback" id="dkB">${ic('back',20)}Back to the phone preview</button>`}<div class="dk"><div class="dart">${SCN.desktop()}</div><div><span class="logo">Outsideish</span><h1>Outsideish happens outside. Your laptop is very much inside.</h1><p>We built this for the phone in your pocket, the one that comes with you to the bukas, the galleries and the beach. Open it there and let's go.</p><div class="qr"><div class="code" id="qrc" aria-label="QR code that opens Outsideish on your phone" role="img"></div><div><b>Scan with your phone</b><span>Point your camera here and tap the link.</span><button class="btn sm sec" id="cpL">${ic('link',18)}Copy the link</button></div></div></div></div>`;
-  if($('#dkB'))$('#dkB').onclick=()=>desktop(false);const url=window.OSX_PROD?location.href:location.href.split('#')[0];
+  const url=SITE+(location.hash&&location.hash.startsWith('#r-')?location.hash:'');const short=url.replace(/^https:\/\//,'').replace(/\/$/,'');
+  const mood=['chill','hungry','party'].map(k=>`<span class="dkm" style="background:${MOODBG[k]}">${ic(k,22)}<b>${MD[k].name}</b></span>`).join('');
+  d.innerHTML=`${window.OSX_PROD?'':`<button class="btn sec dkback" id="dkB">${ic('back',20)}Back to the phone preview</button>`}<div class="dk2">
+  <header class="dkh"><span class="dklogo"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#B8462F"/><path d="M256 96a120 120 0 0 1 120 120c0 84-120 200-120 200S136 300 136 216A120 120 0 0 1 256 96z" fill="#fff"/><circle cx="256" cy="214" r="46" fill="#F2A93B"/></svg>Outsideish</span><span class="dkpill">${ic('heart',16)}Made for your phone</span></header>
+  <main class="dkmain"><div class="dktx"><span class="dkeb">Lagos is bigger than your usual three spots</span><h1>Outsideish happens outside. Your laptop is very much <em>inside.</em></h1><p>We built this for the phone in your pocket, the one that comes with you to the bukas, the galleries and the beach. Open it there and let's go.</p>
+    <div class="dkqr"><div class="code" id="qrc" role="img" aria-label="QR code that opens ${esc(short)}"></div><div><b>Scan with your phone</b><span>Point your camera at the code and tap the link.</span><div class="dklink"><span>${esc(short)}</span><button class="btn sm sec" id="cpL">${ic('link',16)}Copy</button></div></div></div></div>
+    <div class="dkvis" aria-hidden="true"><div class="dkph"><div class="dkscr"><small>Hey you</small><h4>Where are we going today?</h4><div class="dkban"><span>${ic('alert',18)}</span><div><i>Heads-up</i><b>Detty December Fest</b></div></div><div class="dkmoods">${mood}</div><div class="dkduo"><span class="s">Surprise me</span><span class="m">Make a plan</span></div><div class="dkcard"><span class="th">${outingArt({id:'dk1',scene:'lagoon'})}</span><div><b>Lunch, a browse and the lagoon</b><small>3 stops · ₦3k to ₦18k</small></div></div></div></div>
+    <div class="dkrc"><b>Outsideish</b><span>A full Yaba day</span><hr><p><i>1</i>CcHUB<em>Free</em></p><p><i>2</i>Amala Hajia<em>₦3k</em></p><p><i>3</i>Unilag books<em>₦5k</em></p><p><i>4</i>Lagoon Front<em>Free</em></p><hr><p><b>Est. total</b><b>₦3k to ₦18k</b></p><div class="dkst">${ic('heart',14)}Loved it</div></div></div></main>
+  <div class="dkstreet" aria-hidden="true">${SCN.street()}</div></div>`;
+  if($('#dkB'))$('#dkB').onclick=()=>desktop(false);
   try{const q=qrcode(0,'M');q.addData(url);q.make();$('#qrc').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qrc').innerHTML='<span style="font-size:13px;color:var(--mut);padding:8px;text-align:center">QR code unavailable. Copy the link instead.</span>'}
-  $('#cpL').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cpL').innerHTML=ic('check',18)+'Link copied'}catch(e){$('#cpL').outerHTML=`<input class="inp" readonly value="${esc(url)}" aria-label="Link to Outsideish" style="height:40px;font-size:13px" onfocus="this.select()">`}}}
+  $('#cpL').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cpL').innerHTML=ic('check',16)+'Copied'}catch(e){const s=$('.dklink span');const rg=document.createRange();rg.selectNodeContents(s);const se=getSelection();se.removeAllRanges();se.addRange(rg);toast('Copying is blocked here. The link is selected, so copy it yourself.',true)}}}
 
 /* ---------- prototype panel + clock ---------- */
 $('#pDesk').onclick=()=>desktop(true);
@@ -493,4 +506,4 @@ const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()%12||1
 /* ---------- boot ---------- */
 render(false);
 {const h=location.hash.slice(1);if(h.startsWith('r-'))openShared(h);else if(!S.onboarded)onboarding(0)}
-if(PROD&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if(PROD&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}

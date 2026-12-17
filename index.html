@@ -141,7 +141,7 @@ body.bleed .ptools{display:block}body.prod .ptools{display:none!important}body.p
 .btn.pri:hover{background:var(--td)}
 .btn.sec{background:var(--soft);color:var(--ink)}
 .btn.sec:hover{background:var(--line)}
-.tint .btn.sec{background:#fff}
+.tint .btn.sec{background:#EAE2D9}.tint .btn.sec:hover{background:#E2D9CF}
 .btn.ghost{color:var(--td);padding:0 8px}
 .btn.wide{width:100%}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
@@ -171,9 +171,9 @@ body.bleed #app{--hb:env(safe-area-inset-bottom,0px)}
 #nav button[aria-current=page] .pill{background:var(--mt)}
 #nav button[aria-current=page] .ic{filter:none;transform:translateY(-1px) scale(1.06)}
 /* running plan bar */
-#runbar{position:absolute;left:12px;right:12px;bottom:calc(var(--nav) + var(--hb) + 8px);z-index:41;background:#fff;border:1px solid var(--line);border-radius:20px;padding:9px 9px 10px 14px;display:block;animation:rise .35s var(--ease);box-shadow:0 6px 20px rgba(42,28,22,.1)}
+#runbar{position:absolute;left:12px;right:12px;bottom:calc(var(--nav) + var(--hb) + 8px);z-index:41;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 9px 8px 14px;display:block;animation:rise .35s var(--ease);box-shadow:0 6px 20px rgba(42,28,22,.1)}
 .rbtop{display:flex;align-items:center;gap:10px}.rbtop>span{flex:1;min-width:0}#runbar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rbroad{position:relative;height:18px;margin:6px 26px 0 10px}.rbroad .rl,.rbroad .rd{position:absolute;left:0;top:11px;height:4px;border-radius:4px}.rbroad .rl{right:0;background:repeating-linear-gradient(90deg,#EFE6D8 0 8px,#E2D6C4 8px 14px)}.rbroad .rd{background:var(--t);transition:width .9s var(--ease)}
+.rbroad{position:relative;height:18px;margin:0 22px 6px 12px}.rbroad .rl,.rbroad .rd{position:absolute;left:0;top:11px;height:4px;border-radius:4px}.rbroad .rl{right:0;background:repeating-linear-gradient(90deg,#EFE6D8 0 8px,#E2D6C4 8px 14px)}.rbroad .rd{background:var(--t);transition:width .9s var(--ease)}
 .rbroad .rs{position:absolute;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #D9CCBB}.rbroad .rs.on{background:var(--t);border-color:var(--t)}.rbroad .rs.cur{border-color:var(--t)}
 .rbus{position:absolute;top:-9px;width:34px;height:20px;margin-left:-17px;transition:left 1.1s cubic-bezier(.45,.05,.25,1)}.rbus svg{width:34px;height:20px;display:block;animation:busbob .7s ease-in-out infinite alternate}.rbus .whl{animation:none}
 @keyframes busbob{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}@media (prefers-reduced-motion:reduce){.rbus,.rbroad .rd{transition:none}.rbus svg{animation:none}}
@@ -451,7 +451,7 @@ svg .bobs{animation:bob 3s ease-in-out infinite}
 .onb .skip{position:absolute;right:16px;top:calc(var(--sb) + 8px);z-index:3;background:rgba(255,255,255,.92)}
 .dots{display:flex;gap:6px;margin-bottom:16px}.dots i{width:8px;height:8px;border-radius:4px;background:var(--line2);transition:width .3s}.dots i.on{width:24px;background:var(--t)}
 /* explore */
-.vp{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#A9D7DC;cursor:grab;user-select:none;-webkit-user-select:none}
+.vp{position:absolute;inset:0;overflow:hidden;touch-action:none;background:#F3EADC;cursor:grab;user-select:none;-webkit-user-select:none}
 .vp.drag{cursor:grabbing}
 .world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .world>svg{display:block;pointer-events:none}
@@ -539,7 +539,82 @@ svg .bobs{animation:bob 3s ease-in-out infinite}
 .in-r .tx,.in-r .art,.in-r.onb>*{animation:inr .38s var(--ease) both}.in-l .tx,.in-l .art{animation:inl .38s var(--ease) both}
 @keyframes inr{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes inl{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.stamp,.in-r .tx,.in-r .art,.in-l .tx,.in-l .art{animation:none}}
-.tc.tce .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;line-height:1.3}.tc.tce .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .art svg{position:absolute;inset:0}
+.car.evc{align-items:stretch}.tc.tce .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}.tc.tce .tx small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tc .art svg{position:absolute;inset:0}
+
+/* running plan page */
+.runcard{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff}
+.rcart{height:124px;position:relative;overflow:hidden}.rcart svg{position:absolute;inset:0;width:100%;height:100%}
+.rchip{position:absolute;left:12px;top:12px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(36,25,20,.14)}.rchip.r{left:auto;right:12px;color:var(--t)}
+.rbroad.big{margin:16px 26px 14px 22px}
+.rtl{list-style:none;margin:18px 0 6px;padding:0}
+.rtl li{display:grid;grid-template-columns:32px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.rtl li::before{content:'';position:absolute;left:15px;top:34px;bottom:2px;border-left:2px dashed var(--line2)}.rtl li:last-child::before{display:none}
+.rtl .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:14px;color:var(--mut)}
+.rtl li.cur .dot{background:var(--t);color:#fff;box-shadow:0 0 0 5px var(--tt)}
+.rtl li.done .dot{background:transparent}.rtl li.done .dot.pop{animation:pop .5s var(--spring)}
+.rtl .stat{display:block;font-size:12.5px;font-weight:600;color:var(--mut2)}
+.rtl h3{font-size:16.5px;margin:1px 0 0}.rtl li.done h3{color:var(--mut);font-weight:600}
+.rrow{padding-top:4px}
+.rcur{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(36,25,20,.06)}
+.rcth{height:96px;position:relative;overflow:hidden}.rcth svg{position:absolute;inset:0;width:100%;height:100%}
+.rcur .stat{color:var(--t);margin:12px 14px 0}.rcur h3{margin:2px 14px 0;font-size:19px}
+.rcur p{margin:4px 14px 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcur .row{display:flex;gap:8px;padding:12px 14px 14px}.rcur .row .btn{height:44px;flex:1}
+/* mood banner */
+.mban{margin:4px 20px 0;height:112px;border-radius:22px;overflow:hidden;position:relative}
+.mban>svg{position:absolute;inset:0;width:100%;height:100%}
+.mban::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,25,20,.78),rgba(36,25,20,.35) 55%,rgba(36,25,20,0) 85%)}
+.mbtx{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;gap:10px;align-items:center;color:#fff}
+.mbic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;flex:none;animation:pop .7s var(--spring) .1s both}
+.mbtx h1{font-size:20px;color:#fff;line-height:1.15}.mbtx p{margin:2px 0 0;font-size:13.5px;color:rgba(255,255,255,.85)}
+/* plan builder scene band */
+.pband{margin:2px 20px 4px;height:86px;border-radius:20px;overflow:hidden;position:relative}
+.pband>svg,.pband .pbl svg{position:absolute;inset:0;width:100%;height:100%}
+.pband .pbl{position:absolute;inset:0;animation:pbin .55s var(--ease) both}
+@keyframes pbin{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+/* printing receipt */
+.printer{height:16px;margin:0 2px -9px;border-radius:10px;background:#2A1C16;position:relative;z-index:3;box-shadow:0 3px 0 #120B08}
+.printer i{position:absolute;left:12px;right:12px;top:6px;height:3px;border-radius:2px;background:#000}
+.rcpt.print{animation:printout 1.6s cubic-bezier(.3,.7,.3,1) both}
+@keyframes printout{0%{clip-path:inset(0 0 100% 0);transform:translateY(-70%)}100%{clip-path:inset(0 0 0 0);transform:none}}
+.rcpt.print .rline,.rcpt.print .rtot,.rcpt.print .rfoot{animation:fadein .35s var(--ease) both;animation-delay:calc(.7s + var(--i,0) * .14s)}
+.rcpt.print .rtot,.rcpt.print .rfoot{--i:5}.rcpt.print .bars{animation:fadein .35s var(--ease) 1.5s both}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rcpt.print,.rcpt.print .rline,.rcpt.print .rtot,.rcpt.print .rfoot,.rcpt.print .bars,.pband .pbl{animation:none}}
+/* desktop */
+#desk{background:radial-gradient(900px 520px at 85% -10%,#FCD9A6 0%,rgba(252,217,166,0) 60%),radial-gradient(700px 500px at -5% 30%,#F9D8CC 0%,rgba(249,216,204,0) 60%),#FFF7EF}
+.dk2{min-height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.dk2::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(184,70,47,.12) 1.2px,transparent 1.3px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
+.dkh{display:flex;justify-content:space-between;align-items:center;padding:28px 56px 0;position:relative}
+.dklogo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:22px;color:var(--ink)}.dklogo svg{width:36px;height:36px}
+.dkpill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;box-shadow:0 2px 10px rgba(36,25,20,.06)}
+.dkmain{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:30px 56px 10px;position:relative;z-index:1}
+.dkeb{display:inline-block;font-weight:700;color:var(--t);font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.dktx h1{font-size:clamp(40px,4.4vw,62px);line-height:1.02;margin:14px 0 18px;letter-spacing:-.01em}.dktx h1 em{font-style:normal;color:var(--t)}
+.dktx p{font-size:18px;color:var(--mut);max-width:40ch;margin:0 0 28px}
+.dkqr{display:flex;gap:18px;align-items:center;background:#fff;border-radius:26px;padding:16px;max-width:470px;box-shadow:0 18px 40px rgba(120,60,30,.12),0 0 0 1px rgba(36,25,20,.04)}
+.dkqr .code{width:128px;height:128px;flex:none;display:grid;place-items:center;background:#fff;border-radius:14px}.dkqr .code svg{width:120px;height:120px}
+.dkqr b{font-family:var(--head);font-size:19px;display:block}.dkqr>div>span{font-size:14px;color:var(--mut);display:block;margin:2px 0 12px}
+.dklink{display:flex;align-items:center;gap:8px;background:var(--soft2);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600;font-size:14px}.dklink span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dkvis{position:relative;height:540px;display:grid;place-items:center}
+.dkph{width:270px;height:540px;border-radius:44px;background:#1C1412;padding:10px;box-shadow:0 30px 60px rgba(60,30,15,.28);transform:rotate(-4deg);animation:float 6s ease-in-out infinite}
+.dkscr{width:100%;height:100%;border-radius:34px;background:#fff;overflow:hidden;padding:26px 14px;display:flex;flex-direction:column;gap:9px}
+.dkscr small{font-size:11px;color:var(--mut)}.dkscr h4{font-family:var(--head);font-size:19px;line-height:1.1;margin:0}
+.dkban{display:flex;gap:8px;align-items:center;background:#2B1D17;color:#fff;border-radius:14px;padding:8px 10px}.dkban i{display:block;font-style:normal;font-size:8.5px;font-weight:700;color:#F2A93B;letter-spacing:.06em;text-transform:uppercase}.dkban b{font-size:12px}
+.dkmoods{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dkm{border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}.dkm b{font-size:11.5px}
+.dkduo{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dkduo span{height:62px;border-radius:14px;padding:8px;font-family:var(--head);font-weight:700;font-size:12.5px}.dkduo .s{background:#F2A93B}.dkduo .m{background:#B8462F;color:#fff}
+.dkcard{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:6px}.dkcard .th{width:46px;height:46px;border-radius:10px;overflow:hidden;position:relative;flex:none}.dkcard .th svg{position:absolute;inset:0;width:100%;height:100%}.dkcard b{font-size:11.5px;display:block;line-height:1.2}.dkcard small{font-size:10px;color:var(--mut)}
+.dkrc{position:absolute;right:max(0px,calc(50% - 290px));bottom:70px;width:200px;background:#fff;border-radius:6px;padding:14px 14px 18px;transform:rotate(7deg);box-shadow:0 20px 40px rgba(60,30,15,.2);font-size:11.5px;animation:float 7s ease-in-out -2s infinite}
+.dkrc::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 4px,#fff 0) 0 0/8px 8px,linear-gradient(45deg,transparent 4px,#fff 0) 0 0/8px 8px}
+.dkrc>b{font-family:var(--head);color:var(--t);font-size:12px}.dkrc>span{display:block;font-family:var(--head);font-weight:700;font-size:15px;margin-top:2px}.dkrc hr{border:0;border-top:1.5px dashed var(--line2);margin:8px 0}
+.dkrc p{display:flex;gap:6px;margin:4px 0}.dkrc p i{font-style:normal;color:var(--t);font-weight:700;width:10px}.dkrc p em{margin-left:auto;font-style:normal;font-weight:700}.dkrc p b:last-child{margin-left:auto}
+.dkst{position:absolute;right:-14px;top:-16px;transform:rotate(-12deg);border:2.5px solid var(--t);color:var(--t);background:#fff;border-radius:12px;padding:4px 10px;font-family:var(--head);font-weight:800;font-size:12px;text-transform:uppercase;display:flex;gap:4px;align-items:center}
+.dkstreet{height:230px;position:relative;margin-top:-20px}.dkstreet svg{position:absolute;inset:0;width:100%;height:100%}
+.dkbus{animation:dkdrive 24s linear infinite}.dkkeke{animation:dkdrive 30s linear -12s infinite reverse}
+@keyframes dkdrive{from{transform:translateX(-160px)}to{transform:translateX(1760px)}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media (max-width:960px){.dkmain{grid-template-columns:1fr}.dkvis{display:none}.dkh,.dkmain{padding-left:28px;padding-right:28px}}
+@media (prefers-reduced-motion:reduce){.dkph,.dkrc,.dkbus,.dkkeke{animation:none}}
 </style>
 <style>body.sharedmode #nav,body.sharedmode #runbar{display:none!important}body.sharedmode #app{--nav:0px;--hb:0px}</style>
 <script>//---------------------------------------------------------------------
@@ -3485,6 +3560,17 @@ name(){const W=390,H=380;let g=sky(W,H,'#FFD9B8','#FFF6EE','nm');
   g+=person(232,318,1.05,{seed:'nmp',hair:'braids',top:C.m,bot:C.i,wave:true,bag:C.teal});
   g+=palm(70,318,150,1,12)+stall(345,322,.62,C.teal,C.m)+keke(40,360,.55,true);
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`},
+street(){const W=1600,H=250,base=196;const r=rng('dkstreet');let g='';
+  g+=skyline(W,150,'#F3DCCB','dks')+cloud(220,26,.8)+cloud(980,14,.7)+cloud(1380,40,.6);
+  let x=-20;const walls=['#F6E3C6','#F3C4C0','#E8C27A','#CFE5E8','#FFF1DE','#F4B48A','#E9D6CF'];const signs=['BUKA','BOOKS','SUYA','HUB','PHONES','','',''];let k=0;
+  while(x<W){const w=90+r()*80,h=70+r()*90;if(k%4===2){g+=palm(x+30,base,110+r()*30,.85,r()<.5?-8:8);x+=60;k++;continue}
+    g+=bldg(x,base,w,h,{seed:'dk'+k,roof:pick(r,['flat','pitch','parapet']),wall:pick(r,walls),awn:pick(r,[C.t,C.teal,C.m,C.rose]),sign:pick(r,signs)});x+=w+6;k++}
+  g+=bunting(120,640,112,[C.t,C.m,C.teal,C.w])+bunting(900,1420,104,[C.m,C.rose,C.teal,C.w]);
+  g+=R(0,base,W,10,'#EADFD1')+R(0,base+10,W,H-base-10,'#DDD2C2');for(let xx=20;xx<W;xx+=70)g+=R(xx,base+30,34,4,'#fff',2,'opacity=".8"');
+  for(let i=0;i<14;i++){const px=40+i*112+r()*40;g+=person(px,base+4,.62,{seed:'dp'+i,wave:i%3===0})}
+  for(let i=0;i<5;i++)g+=stall(180+i*300+r()*60,base+6,.62,pick(r,[C.t,C.teal,C.m]),C.w);
+  g+=`<g class="dkbus">${danfo(0,base+46,.62,{conductor:true})}</g><g class="dkkeke">${keke(0,base+40,.6,true)}</g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`},
 desktop(){const W=520,H=360;let g=sky(W,H,'#BFE5EA','#FFF6EE','dk');
   g+=cloud(40,40,.8)+cloud(380,60,.6)+sun(450,70,24);
   g+=skyline(W,230,'#E5D2C2','dks')+R(0,230,W,40,C.walk)+R(0,270,W,90,'#D9CDBD');
@@ -3824,6 +3910,8 @@ const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);retu
 function windows(){const d=new Date(TODAY+'T12:00'),wd=d.getDay();const sat=wd===6?TODAY:wd===0?addDays(TODAY,-1):addDays(TODAY,6-wd);const nextMon=addDays(TODAY,((8-wd)%7)||7);return {today:[TODAY,TODAY],weekend:[sat,addDays(sat,1)],next:[nextMon,addDays(nextMon,6)]}}
 const inWin=(o,w)=>!o.eventId||(EV[o.eventId].start<=w[1]&&EV[o.eventId].end>=w[0]);
 const BIG=['ev-dettyfest','ev-flytime'];
+const SITE='https://outside-ish.vercel.app/';
+const MOODSCENE={chill:'lagoon',hungry:'amala',broke:'park',curious:'museum',social:'city',party:'concert',date:'strings',active:'stadium',soft:'boat'};
 const BIGX=['ev-dettyfest','ev-flytime','ev-etiosa'];
 function banners(){const out=[];
   EVENTS.filter(e=>BIGX.includes(e.id)&&e.start<=addDays(TODAY,1)&&e.end>=TODAY).forEach(e=>out.push({k:'Heads-up · '+(e.start>TODAY?'from tomorrow':'on now'),icon:'alert',t:e.name,p:`Busy roads near ${e.where.split(',').pop().trim()}. Leave extra time.`,ev:e.id}));
@@ -3885,10 +3973,10 @@ function render(anim){
 }
 const backBtn=`<button class="ibtn" data-back aria-label="Back">${ic('back',22)}</button>`;
 function wireBack(el){$$('[data-back]',el).forEach(b=>b.onclick=back)}
-function updateRunbar(){const rb=$('#runbar');const top=R0.stack[R0.stack.length-1];const show=S.run&&!SHARED&&!(top&&top.kind==='run');rb.hidden=!show;$('#app').style.setProperty('--rb',show?'86px':'0px');
+function updateRunbar(){const rb=$('#runbar');const top=R0.stack[R0.stack.length-1];const show=S.run&&!SHARED&&!(top&&top.kind==='run');rb.hidden=!show;$('#app').style.setProperty('--rb',show?'88px':'0px');
   if(show){const r=S.run,n=r.plan.stops.length,ix=Math.min(r.ix,n-1),pct=n>1?ix/(n-1)*100:0,cur=stopInfo(r.plan.stops[ix]);const prev=rb.dataset.pct!==undefined?+rb.dataset.pct:pct;rb.dataset.pct=pct;
     const bus=`<svg viewBox="0 0 44 26" aria-hidden="true"><ellipse cx="22" cy="24" rx="18" ry="2" fill="#2A1C16" opacity=".15"/><rect x="3" y="4" width="38" height="16" rx="5" fill="#F5B700"/><rect x="3" y="12" width="38" height="3" fill="#2A1C16"/><rect x="7" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="15" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="23" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="32" y="6" width="7" height="6" rx="1.5" fill="#BFE3EA"/><rect x="8" y="1" width="16" height="3" rx="1" fill="#B8462F"/><g class="whl"><circle cx="12" cy="20" r="3.6" fill="#2A1C16"/><circle cx="12" cy="20" r="1.3" fill="#C9C2B8"/></g><g class="whl"><circle cx="33" cy="20" r="3.6" fill="#2A1C16"/><circle cx="33" cy="20" r="1.3" fill="#C9C2B8"/></g></svg>`;
-    rb.innerHTML=`<div class="rbtop"><span><b>${esc(r.plan.name)}</b><small>Stop ${ix+1} of ${n} · ${esc(cur.name)}</small></span><button class="btn sm pri" id="rbGo">Continue</button></div><div class="rbroad" aria-hidden="true"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${r.plan.stops.map((s,k)=>`<i class="rs${k<ix||r.done.includes(k)?' on':''}${k===ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${prev}%">${bus}</span></div>`;
+    rb.innerHTML=`<div class="rbroad" aria-hidden="true"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${r.plan.stops.map((s,k)=>`<i class="rs${k<ix||r.done.includes(k)?' on':''}${k===ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${prev}%">${bus}</span></div><div class="rbtop"><span><b>${esc(r.plan.name)}</b><small>Stop ${ix+1} of ${n} · ${esc(cur.name)}</small></span><button class="btn sm pri" id="rbGo">Continue</button></div>`;
     const b=$('.rbus',rb);if(prev!==pct)requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.left=pct+'%'));
     $('#rbGo').onclick=()=>go('run')}}
 
@@ -3914,13 +4002,13 @@ function renderDiscover(){
   <div class="sh"><h2>Plans to steal</h2><button class="btn sm ghost" id="seeAll">See all ${outs.length}</button></div>
   <div class="pad stag">${outs.slice(0,4).map((o,i)=>prc(o).replace('<button class="prc"',`<button style="--i:${i}" class="prc"`)).join('')}</div>
   <div class="sh"><h2>Happening in Lagos</h2></div>
-  <div class="car">${EVENTS.filter(e=>e.end>=TODAY).sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0).slice(0,12).map(e=>`<button class="tc tce" data-ev="${e.id}"><span class="art">${outingArt({id:e.id,scene:e.kind||'party'})}<span class="dchip">${esc(evBadge({eventId:e.id}))}</span></span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.where)}</small></span></button>`).join('')}</div>
+  <div class="car evc">${EVENTS.filter(e=>e.end>=TODAY).sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0).slice(0,12).map(e=>`<button class="tc tce" data-ev="${e.id}"><span class="art">${outingArt({id:e.id,scene:e.kind||'party'})}<span class="dchip">${esc(evBadge({eventId:e.id}))}</span></span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.where)}</small></span></button>`).join('')}</div>
   <div class="sh"><h2>Neighbourhoods</h2></div>
   <div class="car">${HOODS.filter(h=>!h.hidden).map(h=>`<button class="tc" data-hood="${h.id}"><span class="art">${hoodArt(h.id)}</span><span class="tx"><b>${h.name}</b><small>${esc(h.line)}</small></span></button>`).join('')}</div>
   <div class="sh"><h2>Worth leaving the house for</h2></div>
   <div class="car">${picks.map(tcPlace).join('')}</div>
   <div class="foot"><p class="note">${ic('info',20)}<span>Every place here is real, with links on its page. Spend and time are our estimates, not prices. Last checked ${CHECKED}.</span></p></div>`;
-  $('#avaBtn').onclick=()=>go(S.name?'profile':'name');
+  $('#avaBtn').onclick=()=>go('profile');
   $('#sOpen').onclick=()=>go('search');
   $('#eSurp').onclick=()=>go('surprise',{seed:Date.now()});
   $('#eMake').onclick=()=>go('plan');
@@ -3948,7 +4036,7 @@ PAGES.all=(el,st)=>{const f=st.f||'all';const W=windows();const F=[['all','All']
   wireBack(el);wirePlanCards(el);$$('[data-f]',el).forEach(b=>b.onclick=()=>{st.f=b.dataset.f;render(false)})};
 PAGES.mood=(el,{id})=>{const m=MD[id];const list=liveOutings().filter(o=>o.moods.includes(id));
   el.innerHTML=`<div class="top">${backBtn}<h1>${esc(m.name)}</h1></div>
-  <div class="mhero" style="background:${MOODBG[id]}">${ic(id,58)}<div><h1>For a ${esc(m.name.toLowerCase())} day</h1><p>${esc(m.line)}. ${list.length} plan${list.length===1?'':'s'} that fit.</p></div></div>
+  <div class="mban">${outingArt({id:'mood-'+id,scene:MOODSCENE[id]||'city'})}<div class="mbtx"><span class="mbic">${ic(id,30)}</span><div><h1>For a ${esc(m.name.toLowerCase())} day</h1><p>${esc(m.line)} · ${list.length} plan${list.length===1?'':'s'}</p></div></div></div>
   <div class="pad" style="margin-top:16px"><div class="stag">${list.length?list.map((o,i)=>planCard(o,null,i)).join(''):`<p class="note">${ic('info',20)}Nothing written for this vibe yet. Make your own below.</p>`}</div></div>
   <div class="sticky"><button class="btn pri wide" id="ownPlan">${ic('receipt',22)}Make my own plan</button></div>`;
   wireBack(el);wirePlanCards(el);$('#ownPlan',el).onclick=()=>{S.prefs.mood=id;persist();go('plan')}};
@@ -4000,7 +4088,7 @@ const TIMES=[{id:'short',name:'A couple of hours',max:180},{id:'half',name:'Half
 const BUDGETS=[{id:'b10',name:'Under ₦10k',min:0,max:10000},{id:'b30',name:'₦10k to ₦30k',min:10000,max:30000},{id:'b50',name:'₦30k to ₦50k',min:30000,max:50000},{id:'b100',name:'₦50k to ₦100k',min:50000,max:100000},{id:'b100p',name:'₦100k and up',min:100000,max:1e9},{id:'any',name:'Money no be problem',min:0,max:1e9}];
 PAGES.plan=(el)=>{const p=S.prefs;
   const chipRow=(arr,key,multi,icon)=>`<div class="ochips">${arr.map(x=>`<button class="och${icon?'':' noic'}" data-k="${key}" data-v="${x.id}" aria-pressed="${multi?p[key].includes(x.id):p[key]===x.id}">${icon?ic(x.id,26):''}${esc(x.name)}</button>`).join('')}</div>`;
-  el.innerHTML=`<div class="top">${backBtn}<h1>Make a plan</h1></div><div class="pad">
+  el.innerHTML=`<div class="top">${backBtn}<h1>Make a plan</h1></div><div class="pband" id="pband" aria-hidden="true">${outingArt({id:'pb-'+(p.mood||'none'),scene:p.mood?MOODSCENE[p.mood]:'city'})}</div><div class="pad">
   <p style="margin:0;color:var(--mut)">Answer what you like and skip the rest.</p>
   <div class="pq"><h2>What's the vibe?</h2><p>Pick one, or none.</p>${chipRow(MOODS,'mood',false,true)}</div>
   <div class="pq"><h2>How much time do you have?</h2><p>All day gets you plans with more stops.</p>${chipRow(TIMES,'time')}</div>
@@ -4009,7 +4097,7 @@ PAGES.plan=(el)=>{const p=S.prefs;
   <div class="pq"><h2>Starting from</h2><p>We'll lean towards plans on the same side of the lagoon. No GPS, no distances.</p>${chipRow(HOODS.filter(h=>!h.hidden),'start')}</div>
   </div><div class="sticky"><button class="btn pri wide" id="showPlans">Show me plans</button><button class="btn ghost" id="skipAll" style="align-self:center">Skip all this, surprise me</button></div>`;
   wireBack(el);
-  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const key=b.dataset.k,v=b.dataset.v;if(key==='ints'){p.ints=p.ints.includes(v)?p.ints.filter(x=>x!==v):[...p.ints,v];b.setAttribute('aria-pressed',String(p.ints.includes(v)))}else{p[key]=p[key]===v?null:v;$$(`[data-k="${key}"]`,el).forEach(o=>o.setAttribute('aria-pressed',String(p[key]===o.dataset.v)))}persist()});
+  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const key=b.dataset.k,v=b.dataset.v;if(key==='ints'){p.ints=p.ints.includes(v)?p.ints.filter(x=>x!==v):[...p.ints,v];b.setAttribute('aria-pressed',String(p.ints.includes(v)))}else{p[key]=p[key]===v?null:v;$$(`[data-k="${key}"]`,el).forEach(o=>o.setAttribute('aria-pressed',String(p[key]===o.dataset.v)))}if(key==='mood'){const pb=$('#pband',el);const nw=document.createElement('div');nw.className='pbl';nw.innerHTML=outingArt({id:'pb-'+(p.mood||'none'),scene:p.mood?MOODSCENE[p.mood]:'city'});pb.appendChild(nw);setTimeout(()=>{while(pb.children.length>1)pb.firstElementChild.remove()},600)}persist()});
   $('#showPlans',el).onclick=()=>go('results');$('#skipAll',el).onclick=()=>go('surprise',{seed:Date.now()})};
 function rank(){const p=S.prefs;const side=p.start?HD[p.start].side:null;
   return liveOutings().map(o=>{const pl=planFromOuting(o),t=totals(pl);const miss=[];let sc=0;
@@ -4032,10 +4120,10 @@ PAGES.results=(el)=>{const p=S.prefs;const list=rank();const any=p.mood||p.time|
 function zig(flip){let d='M0 '+(flip?0:10);for(let x=0;x<=400;x+=10)d+=`L${x+5} ${flip?10:0}L${x+10} ${flip?0:10}`;d+=flip?'V0Z':'V10Z';return `<svg class="zig" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="#fff"/></svg>`}
 function barcode(seed){const r=rng(seed);let x=0,g='';while(x<196){const w=1+Math.floor(r()*3);g+=R(x,0,w,30,C.i);x+=w+1+Math.floor(r()*3)}return `<svg class="bars" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true">${g}</svg>`}
 function receiptHTML(pl,{edit=false,when,print,saved,stamp}={}){const t=totals(pl);
-  return `<div class="rcpt${print?' print':''}">${zig(false)}<div class="rin">${stamp?stampHTML(stamp):''}<div class="rart">${outingArt(sceneOf(pl))}</div>
+  return `${print?'<div class="printer" aria-hidden="true"><i></i></div>':''}<div class="rcpt${print?' print':''}">${zig(false)}<div class="rin">${stamp?stampHTML(stamp):''}<div class="rart">${outingArt(sceneOf(pl))}</div>
   <div class="rlogo"><b>Outsideish</b><span>${esc(when||('Drafted '+fmtDate(pl.created)))}</span></div><h2>${esc(pl.name)}</h2>
   ${edit?`<div class="editbar">${ic('edit',20)}<span>Drag ${ic('grip',16)} to reorder. Swap, remove or add stops.${saved?' This plan is saved, so changes save straight away.':''}</span></div>`:'<hr class="rule" style="margin:12px 0 0">'}
-  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm sec" data-swap="${ix}">${ic('swap',18)}Swap</button><button class="btn sm sec" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
+  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}" style="--i:${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm sec" data-swap="${ix}">${ic('swap',18)}Swap</button><button class="btn sm sec" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
   ${edit?`<button class="addrow" id="addStop"><span class="pl">${ic('add',22)}</span>Add a stop</button>`:''}
   <hr class="rule" style="margin:12px 0 8px">
   <div class="rtot"><span>Est. total per person</span><b>${money(t.spend)}</b></div>
@@ -4069,7 +4157,7 @@ PAGES.receipt=(el,st)=>{el.classList.add('tint');const pl=st.plan;const isSaved=
 /* sharing: the plan travels in the link itself */
 function shareCode(pl){const o=OUTINGS.findIndex(x=>x.id===pl.base);const parts=pl.stops.filter(s=>!s.custom).map(s=>s.pid?'p'+PLACES.findIndex(p=>p.id===s.pid):'e'+EVENTS.findIndex(e=>e.id===s.event));return 'r-'+(o>-1?'o'+o:'x')+'-'+parts.join('-')}
 function planFromCode(code){const m=/^r-(o\d+|x)-([pe\d-]+)$/.exec(code);if(!m)return null;const o=m[1]==='x'?null:OUTINGS[+m[1].slice(1)];const stops=m[2].split('-').map(t=>{const n=+t.slice(1);if(t[0]==='p'&&PLACES[n])return {pid:PLACES[n].id};if(t[0]==='e'&&EVENTS[n]){const e=EVENTS[n];const src=OUTINGS.flatMap(x=>x.stops).find(s=>s.event===e.id);return {event:e.id,name:src?src.name:e.name,spend:src?src.spend:null,time:src?src.time:[120,180]}}return null}).filter(Boolean);if(!stops.length)return null;return {id:uid(),base:o?o.id:null,name:o?o.name:'A plan from a friend',scene:o?o.scene:'market',hood:o?o.hood:'yaba',moods:o?o.moods:[],stops,created:Date.now()}}
-function openShare(pl){const code=shareCode(pl);const url=location.href.split('#')[0]+'#'+code;const cust=pl.stops.some(s=>s.custom);
+function openShare(pl){const code=shareCode(pl);const url=SITE+'#'+code;const cust=pl.stops.some(s=>s.custom);
   const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">Send this plan</h2><p style="margin:4px 0 0;color:var(--mut)">They'll see the receipt only, and can start it or add it to their own plans.</p><div class="share-url">${esc(url)}</div>${cust?`<p class="note" style="margin-bottom:12px">${ic('info',20)}<span>Your own stops aren't included in the link yet.</span></p>`:''}<button class="btn pri wide" id="cpS">${ic('link',22)}Copy link</button><button class="btn sec wide" id="pvS" style="margin-top:10px">Preview what they'll see</button><p style="font-size:12.5px;color:var(--mut);margin:12px 0 0;text-align:center">On a phone, Share will open your usual share menu.</p>`,{label:'Send this plan'});
   $('#cpS',sh).onclick=async()=>{try{if(navigator.share){try{await navigator.share({title:pl.name,url});toast('Shared.');return}catch(_){}}await navigator.clipboard.writeText(url);toast('Link copied. Paste it anywhere.')}catch(e){const u=$('.share-url',sh);const r=document.createRange();r.selectNodeContents(u);const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Copying is blocked here. The link is selected, so copy it yourself.',true)}};
   $('#pvS',sh).onclick=()=>{closeAll();openShared(code)}}
@@ -4092,13 +4180,16 @@ function openPicker(title,onPick){const sh=sheet(`<h2 style="padding-right:50px;
 /* doing a plan */
 let justDone=-1;
 PAGES.run=(el)=>{const r=S.run;if(!r){el.innerHTML=`<div class="top">${backBtn}<h1>No plan running</h1></div>`;wireBack(el);return}
-  const pl=r.plan;const n=pl.stops.length;
+  const pl=r.plan;const n=pl.stops.length;const pct=n>1?Math.min(r.ix,n-1)/(n-1)*100:0;
+  const bus=`<svg viewBox="0 0 44 26" aria-hidden="true"><ellipse cx="22" cy="24" rx="18" ry="2" fill="#2A1C16" opacity=".15"/><rect x="3" y="4" width="38" height="16" rx="5" fill="#F5B700"/><rect x="3" y="12" width="38" height="3" fill="#2A1C16"/><rect x="7" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="15" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="23" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="32" y="6" width="7" height="6" rx="1.5" fill="#BFE3EA"/><rect x="8" y="1" width="16" height="3" rx="1" fill="#B8462F"/><circle cx="12" cy="20" r="3.6" fill="#2A1C16"/><circle cx="33" cy="20" r="3.6" fill="#2A1C16"/></svg>`;
+  const thumb=i=>i.place?placeArt(i.place):i.ev?outingArt({id:i.ev.id,scene:i.ev.kind||'party'}):outingArt({id:'cu',scene:'city'});
   el.innerHTML=`<div class="top">${backBtn}<h1>${esc(pl.name)}</h1><button class="ibtn" id="rcV" aria-label="View the receipt">${ic('receipt',24)}</button>${onMap(pl)?`<button class="ibtn" id="rcM" aria-label="See this plan on the map">${ic('map',24)}</button>`:''}</div>
-  <div class="pad"><div class="runhead">${outingArt(sceneOf(pl))}</div>
-  <div class="prog" style="margin-top:14px" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r.done.length}" aria-label="Stops done"><i style="width:${r.done.length/n*100}%"></i></div>
-  <ol class="tl">${pl.stops.map((s,ix)=>{const i=stopInfo(s);const st=r.done.includes(ix)?'done':ix===r.ix?'cur':'next';
-    return `<li class="${st}"><span class="dot${ix===justDone?' pop':''}" aria-hidden="true">${st==='done'?ic('check',34):ix+1}</span><div class="blk"><span class="stat">${st==='done'?'Done':st==='cur'?'You are here':'Up next'}${i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3>${st==='cur'?`<p>${esc(i.place?i.place.on:i.sub)}</p><div class="row"><button class="btn pri" id="doneB">Done here</button>${i.place?`<button class="btn sec" data-place="${i.place.id}">Details</button>`:i.ev?`<button class="btn sec" data-ev="${i.ev.id}">Details</button>`:''}</div>`:''}</div></li>`}).join('')}</ol>
-  <button class="btn ghost" id="endRun" style="margin:0 0 30px -8px">Stop this plan</button></div>`;
+  <div class="pad"><div class="runcard"><div class="rcart">${outingArt(sceneOf(pl))}<span class="rchip">Stop ${Math.min(r.ix+1,n)} of ${n}</span>${r.done.length?`<span class="rchip r">${r.done.length} done</span>`:''}</div>
+  <div class="rbroad big" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${r.done.length}" aria-label="Stops done"><i class="rl"></i><i class="rd" style="width:${pct}%"></i>${pl.stops.map((s,k)=>`<i class="rs${k<r.ix||r.done.includes(k)?' on':''}${k===r.ix?' cur':''}" style="left:${n>1?k/(n-1)*100:0}%"></i>`).join('')}<span class="rbus" style="left:${pct}%">${bus}</span></div></div>
+  <ol class="rtl">${pl.stops.map((s,ix)=>{const i=stopInfo(s);const st=r.done.includes(ix)?'done':ix===r.ix?'cur':'next';
+    if(st==='cur')return `<li class="cur"><span class="dot" aria-hidden="true">${ix+1}</span><div class="rcur"><div class="rcth">${thumb(i)}</div><span class="stat">You are here${i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3><p>${esc(i.place?i.place.on:i.sub)}</p><div class="row"><button class="btn pri" id="doneB">Done here</button>${i.place?`<button class="btn sec" data-place="${i.place.id}">Details</button>`:i.ev?`<button class="btn sec" data-ev="${i.ev.id}">Details</button>`:''}</div></div></li>`;
+    return `<li class="${st}"><span class="dot${ix===justDone?' pop':''}" aria-hidden="true">${st==='done'?ic('check',26):ix+1}</span><div class="rrow"><span class="stat">${st==='done'?'Done':ix===r.ix+1?'Up next':'Later'}${st!=='done'&&i.time?` · about ${span(i.time)}`:''}</span><h3>${esc(i.name)}</h3></div></li>`}).join('')}</ol>
+  <div style="text-align:center"><button class="btn ghost sm" id="endRun" style="margin:6px 0 30px;color:var(--mut)">Stop this plan</button></div></div>`;
   justDone=-1;
   wireBack(el);wireCommon(el);$('#rcV',el).onclick=()=>go('receipt',{plan:pl,mode:'view',when:'Started '+fmtDate(r.started)});
   const rm=$('#rcM',el);if(rm)rm.onclick=()=>showPlanOnMap(pl);
@@ -4160,7 +4251,7 @@ function wireName(el,done){const i=$('#nmI',el);i.oninput=()=>$('#nmE',el).textC
 PAGES.profile=(el)=>{const plans=S.logs.filter(l=>l.type==='plan').length,pl=S.logs.filter(l=>l.type==='place').length;
   el.innerHTML=`<div class="top">${backBtn}<h1>You</h1></div><div class="pad" style="text-align:center">
   <div class="pava"><span class="ava">${PIC?`<img src="${PIC}" alt="Your picture">`:avatarArt(S.name||'you')}</span><input type="file" id="picI" accept="image/*" class="sr"><label for="picI" aria-label="${PIC?'Change picture':'Add a picture'}">${ic('camera',22)}</label></div>
-  <h2 style="font-size:26px;margin-top:14px">${esc(S.name||'No name yet')}</h2>
+  <h2 style="font-size:26px;margin-top:14px${S.name?'':';color:var(--mut2)'}">${esc(S.name||'Your name')}</h2>
   <div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="btn sm sec" id="nmEd">${ic('edit',18)}${S.name?'Edit name':'Add your name'}</button>${PIC?`<button class="btn sm sec" id="picX">Remove photo</button>`:''}</div>
   <div class="stats"><div>${ic('receipt',28)}<span><small>Plans done</small><b>${plans}</b></span></div><div>${ic('visited',28)}<span><small>Places visited</small><b>${pl}</b></span></div><div>${ic('saved',28)}<span><small>Plans saved</small><b>${S.savedPlans.length}</b></span></div><div>${ic('library',28)}<span><small>Places saved</small><b>${S.savedPlaces.length}</b></span></div></div>
   <p class="note" style="margin-top:16px;text-align:left">${ic('info',20)}<span>Your name, photo, saves and logs live on this phone only. No account, no sync, no backup.</span></p>
@@ -4221,9 +4312,9 @@ function initMap(){if(MAP)return;const el=$('#t-explore');el.style.paddingTop='0
   <div class="mres" id="mres" hidden></div>
   <div class="zoom"><button id="zin" aria-label="Zoom in">${ic('plus',22)}</button><button id="zout" aria-label="Zoom out">${ic('minus',22)}</button></div>`;
   const vp=$('#vp'),w=$('#world');MAP={x:0,y:0,z:.4,vp,w};
-  const clamp=()=>{const W=vp.clientWidth,H=vp.clientHeight;const mz=Math.max(W/MAPW,H/MAPH);MAP.z=Math.min(2,Math.max(mz,MAP.z));MAP.x=Math.min(60,Math.max(W-60-MAPW*MAP.z,MAP.x));MAP.y=Math.min(120,Math.max(H*.55-MAPH*MAP.z,MAP.y))};
+  const clamp=()=>{const W=vp.clientWidth,H=vp.clientHeight;const mz=Math.max(W/MAPW,H/MAPH);MAP.z=Math.min(2,Math.max(mz,MAP.z));const sh=!!$('#over .sheet')&&sheetFrom==='map';MAP.x=Math.min(0,Math.max(W-MAPW*MAP.z,MAP.x));MAP.y=Math.min(0,Math.max((sh?H*.45:H)-MAPH*MAP.z,MAP.y))};
   MAP.apply=(anim)=>{clamp();w.style.transition=anim?'transform .45s cubic-bezier(.2,.8,.2,1)':'none';w.style.transform=`translate(${MAP.x}px,${MAP.y}px) scale(${MAP.z})`;w.style.setProperty('--iz',(1/MAP.z).toFixed(4));w.classList.toggle('lbl',MAP.z>=.75)};
-  MAP.zoomAt=(f,cx,cy,anim)=>{const nz=Math.min(2,Math.max(.05,MAP.z*f));const wx=(cx-MAP.x)/MAP.z,wy=(cy-MAP.y)/MAP.z;MAP.z=nz;MAP.x=cx-wx*nz;MAP.y=cy-wy*nz;MAP.apply(anim)};
+  MAP.zoomAt=(f,cx,cy,anim)=>{const nz=Math.min(2,Math.max(.01,MAP.z*f));const wx=(cx-MAP.x)/MAP.z,wy=(cy-MAP.y)/MAP.z;MAP.z=nz;MAP.x=cx-wx*nz;MAP.y=cy-wy*nz;MAP.apply(anim)};
   requestAnimationFrame(()=>{if(!MAP.focused)mapFocus(640,1820,.5)});
   const pts=new Map();let moved=0,start=null,pinch=null;
   vp.addEventListener('pointerdown',e=>{if(e.button>0)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;start={x:e.clientX,y:e.clientY,mx:MAP.x,my:MAP.y};if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:MAP.z}}});
@@ -4260,7 +4351,7 @@ function showPlanOnMap(pl){const ret={tab:R0.tab,stack:R0.stack.slice()};const p
   closeAll();R0.tab='explore';R0.stack=[];render();
   const xs=ps.map(p=>p.map.x),ys=ps.map(p=>p.map.y);const W=MAP.vp.clientWidth,H=MAP.vp.clientHeight;const z=Math.min(.9,Math.max(.12,Math.min((W-90)/(Math.max(...xs)-Math.min(...xs)+1),(H*.4)/(Math.max(...ys)-Math.min(...ys)+1))));
   mapFilter.clear();applyFilter();MAP.z=z;MAP.x=W/2-(Math.min(...xs)+Math.max(...xs))/2*z;MAP.y=H*.26-(Math.min(...ys)+Math.max(...ys))/2*z;MAP.focused=true;MAP.apply(true);
-  const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">${esc(pl.name)}</h2><p style="margin:4px 0 6px;color:var(--mut);font-size:14px">The stops, in order. The map is illustrated and not to scale, so this isn't a route.</p>${pl.stops.map((s,i)=>{const x=stopInfo(s);const on=s.pid&&PL[s.pid].map;return `<button class="mrow" ${on?`data-lp="${s.pid}"`:'disabled'}><span class="pi" style="font-family:var(--head);font-weight:800;color:var(--t)">${i+1}</span><span><h3>${esc(x.name)}</h3><small>${on?'Tap to see it':'Not on the map'}</small></span></button>`}).join('')}<button class="btn pri wide" id="backPlan" style="margin-top:14px">${ic('back',20).replace(C.i,'#fff')}Back to your plan</button>`,{light:true,label:pl.name});
+  const sh=sheet(`<h2 style="margin-top:8px;padding-right:50px">${esc(pl.name)}</h2><p style="margin:4px 0 6px;color:var(--mut);font-size:14px">The stops, in order. The map is illustrated and not to scale, so this isn't a route.</p>${pl.stops.map((s,i)=>{const x=stopInfo(s);const on=s.pid&&PL[s.pid].map;return `<button class="mrow" ${on?`data-lp="${s.pid}"`:'disabled'}><span class="pi" style="font-family:var(--head);font-weight:800;color:var(--t)">${i+1}</span><span><h3>${esc(x.name)}</h3><small>${on?'Tap to see it':'Not on the map'}</small></span></button>`}).join('')}<button class="btn sec wide" id="backPlan" style="margin-top:14px">${ic('back',20)}Back to your plan</button>`,{light:true,label:pl.name});
   sheetFrom='map';
   $$('[data-lp]',sh).forEach(b=>b.onclick=()=>{const p=PL[b.dataset.lp];mapFocus(p.map.x,p.map.y,.9);openPlace(p.id,{from:'map'})});
   $('#backPlan',sh).onclick=()=>{closeAll();R0.tab=ret.tab;R0.stack=ret.stack;render(true)}}
@@ -4277,10 +4368,18 @@ function finishOnb(){S.onboarded=true;if(!persist())toast('Could not save on thi
 
 /* ---------- desktop message ---------- */
 function desktop(show){const d=$('#desk');d.hidden=!show;if(!show){d.innerHTML='';return}
-  d.innerHTML=`${window.OSX_PROD?'':`<button class="btn sec dkback" id="dkB">${ic('back',20)}Back to the phone preview</button>`}<div class="dk"><div class="dart">${SCN.desktop()}</div><div><span class="logo">Outsideish</span><h1>Outsideish happens outside. Your laptop is very much inside.</h1><p>We built this for the phone in your pocket, the one that comes with you to the bukas, the galleries and the beach. Open it there and let's go.</p><div class="qr"><div class="code" id="qrc" aria-label="QR code that opens Outsideish on your phone" role="img"></div><div><b>Scan with your phone</b><span>Point your camera here and tap the link.</span><button class="btn sm sec" id="cpL">${ic('link',18)}Copy the link</button></div></div></div></div>`;
-  if($('#dkB'))$('#dkB').onclick=()=>desktop(false);const url=window.OSX_PROD?location.href:location.href.split('#')[0];
+  const url=SITE+(location.hash&&location.hash.startsWith('#r-')?location.hash:'');const short=url.replace(/^https:\/\//,'').replace(/\/$/,'');
+  const mood=['chill','hungry','party'].map(k=>`<span class="dkm" style="background:${MOODBG[k]}">${ic(k,22)}<b>${MD[k].name}</b></span>`).join('');
+  d.innerHTML=`${window.OSX_PROD?'':`<button class="btn sec dkback" id="dkB">${ic('back',20)}Back to the phone preview</button>`}<div class="dk2">
+  <header class="dkh"><span class="dklogo"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#B8462F"/><path d="M256 96a120 120 0 0 1 120 120c0 84-120 200-120 200S136 300 136 216A120 120 0 0 1 256 96z" fill="#fff"/><circle cx="256" cy="214" r="46" fill="#F2A93B"/></svg>Outsideish</span><span class="dkpill">${ic('heart',16)}Made for your phone</span></header>
+  <main class="dkmain"><div class="dktx"><span class="dkeb">Lagos is bigger than your usual three spots</span><h1>Outsideish happens outside. Your laptop is very much <em>inside.</em></h1><p>We built this for the phone in your pocket, the one that comes with you to the bukas, the galleries and the beach. Open it there and let's go.</p>
+    <div class="dkqr"><div class="code" id="qrc" role="img" aria-label="QR code that opens ${esc(short)}"></div><div><b>Scan with your phone</b><span>Point your camera at the code and tap the link.</span><div class="dklink"><span>${esc(short)}</span><button class="btn sm sec" id="cpL">${ic('link',16)}Copy</button></div></div></div></div>
+    <div class="dkvis" aria-hidden="true"><div class="dkph"><div class="dkscr"><small>Hey you</small><h4>Where are we going today?</h4><div class="dkban"><span>${ic('alert',18)}</span><div><i>Heads-up</i><b>Detty December Fest</b></div></div><div class="dkmoods">${mood}</div><div class="dkduo"><span class="s">Surprise me</span><span class="m">Make a plan</span></div><div class="dkcard"><span class="th">${outingArt({id:'dk1',scene:'lagoon'})}</span><div><b>Lunch, a browse and the lagoon</b><small>3 stops · ₦3k to ₦18k</small></div></div></div></div>
+    <div class="dkrc"><b>Outsideish</b><span>A full Yaba day</span><hr><p><i>1</i>CcHUB<em>Free</em></p><p><i>2</i>Amala Hajia<em>₦3k</em></p><p><i>3</i>Unilag books<em>₦5k</em></p><p><i>4</i>Lagoon Front<em>Free</em></p><hr><p><b>Est. total</b><b>₦3k to ₦18k</b></p><div class="dkst">${ic('heart',14)}Loved it</div></div></div></main>
+  <div class="dkstreet" aria-hidden="true">${SCN.street()}</div></div>`;
+  if($('#dkB'))$('#dkB').onclick=()=>desktop(false);
   try{const q=qrcode(0,'M');q.addData(url);q.make();$('#qrc').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qrc').innerHTML='<span style="font-size:13px;color:var(--mut);padding:8px;text-align:center">QR code unavailable. Copy the link instead.</span>'}
-  $('#cpL').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cpL').innerHTML=ic('check',18)+'Link copied'}catch(e){$('#cpL').outerHTML=`<input class="inp" readonly value="${esc(url)}" aria-label="Link to Outsideish" style="height:40px;font-size:13px" onfocus="this.select()">`}}}
+  $('#cpL').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#cpL').innerHTML=ic('check',16)+'Copied'}catch(e){const s=$('.dklink span');const rg=document.createRange();rg.selectNodeContents(s);const se=getSelection();se.removeAllRanges();se.addRange(rg);toast('Copying is blocked here. The link is selected, so copy it yourself.',true)}}}
 
 /* ---------- prototype panel + clock ---------- */
 $('#pDesk').onclick=()=>desktop(true);
@@ -4297,6 +4396,6 @@ const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()%12||1
 /* ---------- boot ---------- */
 render(false);
 {const h=location.hash.slice(1);if(h.startsWith('r-'))openShared(h);else if(!S.onboarded)onboarding(0)}
-if(PROD&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if(PROD&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 
 }</script></body></html>
