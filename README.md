@@ -2,6 +2,23 @@
 
 Outsideish is a mobile-first PWA and web experience for discovering real places, making outings and keeping a personal record of places visited. Lagos is the starting city.
 
+## Current build (v4, December 2026)
+- `index.html` is the app. It is one self-contained page built from `src/parts`. On a phone it runs full screen. On a desktop it shows the "open this on your phone" message with a QR code, as the PRD asks.
+- `prototype.html` is the same app inside the review phone frame, with the review tools (restart, replay onboarding, shared plan preview).
+- `manifest.webmanifest`, `sw.js` and `assets/` make it installable. The service worker loads pages network-first so new deploys show up, and falls back to the cached app when offline. Fonts and icons are cached after the first visit.
+- Sharing: a plan's link carries its stops in the address (`/#r-...`). On a phone, Share opens the system share menu; otherwise the link is copied.
+- Everything a person saves stays on their phone (localStorage). Nothing is synced.
+
+### Edit and build
+Edit the files in `src/parts`, then from the repo root run:
+
+    node src/build.mjs
+
+That writes `index.html` and `prototype.html`. When you change the app, also bump `VERSION` in `sw.js` so installed copies update.
+
+### Tested so far
+Chrome (desktop and mobile emulation): onboarding, Discover, plans, receipts, running a plan, logs, library, map, sharing, service worker registration, repeat visit and offline reload. Not yet tested on a real iPhone or Android phone.
+
 ## Product direction
 Outsideish combines a discovery feed with a freely explorable, geographically grounded illustrated city map. People can browse as guests, search, start from a mood or choose “Surprise me”, optionally set outing preferences, explore adventures, save and share places, mark visits and keep a journal.
 

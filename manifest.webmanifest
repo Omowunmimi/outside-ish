@@ -1,15 +1,17 @@
 {
   "id": "/",
-  "name": "Outsideish · Lagos City Companion",
+  "name": "Outsideish",
   "short_name": "Outsideish",
-  "description": "A playful city discovery companion for finding your kind of Lagos day.",
+  "description": "Find real places in Lagos worth leaving the house for. Pick a vibe, get a plan, go outside.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#fbfaf6",
-  "theme_color": "#fbfaf6",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
-    {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
