@@ -59,7 +59,7 @@ body.bleed #app{--hb:env(safe-area-inset-bottom,0px)}
 #nav button[aria-current=page] .pill{background:var(--mt)}
 #nav button[aria-current=page] .ic{filter:none;transform:translateY(-1px) scale(1.06)}
 /* running plan bar */
-#runbar{position:absolute;left:12px;right:12px;bottom:calc(var(--nav) + var(--hb) + 8px);z-index:41;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 9px 8px 14px;display:block;animation:rise .35s var(--ease);box-shadow:0 6px 20px rgba(42,28,22,.1)}
+#runbar{position:absolute;left:12px;right:12px;bottom:calc(var(--nav) + var(--hb) + 8px);z-index:41;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 9px 9px 14px;display:block;animation:rise .35s var(--ease);box-shadow:0 6px 20px rgba(42,28,22,.1)}
 .rbtop{display:flex;align-items:center;gap:10px}.rbtop>span{flex:1;min-width:0}#runbar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rbroad{position:relative;height:18px;margin:0 22px 6px 12px}.rbroad .rl,.rbroad .rd{position:absolute;left:0;top:11px;height:4px;border-radius:4px}.rbroad .rl{right:0;background:repeating-linear-gradient(90deg,#EFE6D8 0 8px,#E2D6C4 8px 14px)}.rbroad .rd{background:var(--t);transition:width .9s var(--ease)}
 .rbroad .rs{position:absolute;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;border:2px solid #D9CCBB}.rbroad .rs.on{background:var(--t);border-color:var(--t)}.rbroad .rs.cur{border-color:var(--t)}
@@ -449,12 +449,12 @@ svg .bobs{animation:bob 3s ease-in-out infinite}
 .rcur p{margin:4px 14px 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rcur .row{display:flex;gap:8px;padding:12px 14px 14px}.rcur .row .btn{height:44px;flex:1}
 /* mood banner */
-.mban{margin:4px 20px 0;height:112px;border-radius:22px;overflow:hidden;position:relative}
+.mban{margin:4px 20px 0;height:76px;border-radius:22px;overflow:hidden;position:relative}
 .mban>svg{position:absolute;inset:0;width:100%;height:100%}
 .mban::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,25,20,.78),rgba(36,25,20,.35) 55%,rgba(36,25,20,0) 85%)}
-.mbtx{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;gap:10px;align-items:center;color:#fff}
-.mbic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.92);display:grid;place-items:center;flex:none;animation:pop .7s var(--spring) .1s both}
-.mbtx h1{font-size:20px;color:#fff;line-height:1.15}.mbtx p{margin:2px 0 0;font-size:13.5px;color:rgba(255,255,255,.85)}
+.mbtx{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);z-index:1;display:flex;gap:10px;align-items:center;color:#fff}
+.mbic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.92);display:grid;place-items:center;flex:none;animation:pop .7s var(--spring) .1s both}
+.mbtx h1{font-size:17px;color:#fff;line-height:1.15}.mbtx p{margin:1px 0 0;font-size:12.5px;color:rgba(255,255,255,.85)}
 /* plan builder scene band */
 .pband{margin:2px 20px 4px;height:86px;border-radius:20px;overflow:hidden;position:relative}
 .pband>svg,.pband .pbl svg{position:absolute;inset:0;width:100%;height:100%}
@@ -503,5 +503,13 @@ svg .bobs{animation:bob 3s ease-in-out infinite}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media (max-width:960px){.dkmain{grid-template-columns:1fr}.dkvis{display:none}.dkh,.dkmain{padding-left:28px;padding-right:28px}}
 @media (prefers-reduced-motion:reduce){.dkph,.dkrc,.dkbus,.dkkeke{animation:none}}
+
+body.navless #nav{display:none}body.navless #app{--nav:0px}
+.rcart{border-radius:24px}.runcard{border:0}
+.win{min-height:100%;display:flex;flex-direction:column;padding:calc(var(--sb) + 24px) 24px calc(var(--hb) + 20px);background:#fff}
+.winmid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.winart{width:100%;max-width:330px;aspect-ratio:1.15}.winart svg{width:100%;height:100%;display:block}
+.win h1{font-size:28px;line-height:1.1;margin:18px 0 8px;max-width:16ch}.win p{color:var(--mut);margin:0;max-width:30ch}
+.winbtns{display:grid;gap:10px}
 </style>
 <style>body.sharedmode #nav,body.sharedmode #runbar{display:none!important}body.sharedmode #app{--nav:0px;--hb:0px}</style>

@@ -236,6 +236,12 @@ emptyLib(){const W=300,H=200;let g=E(150,176,110,14,C.s);g+=P('M100 80h100l-8 92
 emptyLogs(){const W=300,H=200;let g=E(150,176,120,14,C.s);g+=R(90,60,120,110,C.w,6)+R(90,60,120,18,C.m,6)+R(104,92,70,6,C.s,3)+R(104,108,90,6,C.s,3)+R(104,124,50,6,C.s,3);
   [[60,170],[78,160],[56,150],[74,140]].forEach(([x,y],k)=>g+=E(x,y,6,9,C.td,`opacity="${.25+k*.12}" transform="rotate(-20 ${x} ${y})"`));g+=person(240,176,.8,{seed:'eg',hair:'gele',dress:true,top:C.rose,gele:C.m});return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`},
 noResults(){const W=300,H=180;let g=E(150,164,110,12,C.s);g+=`<g transform="translate(140 150) rotate(-12)">${IC.search.replace(/<path d="M20 20l7 7"[^>]*\/>/,'')}</g>`;g+=`<g transform="translate(110 60) scale(2.6)">${IC.search}</g>`+person(225,164,.75,{seed:'nr',hair:'afro',top:C.m,flip:true});return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`},
+win(){const W=300,H=260;const rr=rng('win');let g=O(150,140,112,'#FDEEE4')+O(150,140,84,'#FBE1D2','opacity=".6"')+sun(232,62,18);
+  for(let k=0;k<22;k++){const a=rr()*Math.PI*2,d=70+rr()*80;g+=R(150+Math.cos(a)*d,130+Math.sin(a)*d*.8,5,9,pick(rr,[C.t,C.m,C.teal,C.rose]),1.5,`transform="rotate(${(rr()*90).toFixed(0)} ${(150+Math.cos(a)*d).toFixed(0)} ${(130+Math.sin(a)*d*.8).toFixed(0)})" class="tw" style="animation-delay:-${(rr()*3).toFixed(1)}s"`)}
+  g+=`<g transform="translate(96 70) rotate(-6)">${P('M0 0h66v104l-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4z','#fff','stroke="#EADFD1" stroke-width="1.5"')}${R(8,10,34,5,C.t,2)}${[0,1,2].map(i=>R(8,24+i*14,38,4,'#EADFD1',2)+R(50,24+i*14,8,4,'#EADFD1',2)).join('')}</g>`;
+  g+=`<g transform="translate(176 92) rotate(12)">${R(-30,-16,60,32,'none',8,'stroke="'+C.t+'" stroke-width="3"')}${R(-25,-11,50,22,'none',5,'stroke="'+C.t+'" stroke-width="1.5"')}<text x="0" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="${C.t}" style="font-family:var(--head)">DONE</text></g>`;
+  g+=E(150,236,90,8,C.i,'opacity=".08"')+person(112,236,.95,{seed:'w1',hair:'afro',top:C.t,wave:true})+person(188,236,.95,{seed:'w2',hair:'gele',top:C.m,dress:true,wave:true});
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg>`},
 done(){const W=300,H=220;let g=sky(W,H,'#FFD9B8','#FFF6EE','dn')+sun(150,90,40)+water(0,140,W,80,'dnw')+canoe(70,170,.7);g+=person(150,210,1,{seed:'dn1',hair:'afro',top:C.t,wave:true})+person(190,210,.95,{seed:'dn2',hair:'gele',dress:true,top:C.m,wave:true,flip:true});return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`},
 };
 /* neighbourhood vignettes: each one built differently */
@@ -277,7 +283,7 @@ function sceneArt(o,r,W,H){const id='sc'+o.id;let g='';switch(o.scene){
     g+=R(20,8,350,7,'#4A4A55',2);for(let k=0;k<5;k++)g+=O(50+k*72,16,5,'#FFF1C9');
     g+=R(36,46,26,40,'#14111B',3)+R(328,46,26,40,'#14111B',3)+O(49,58,6,'#2A2533')+O(49,74,8,'#2A2533')+O(341,58,6,'#2A2533')+O(341,74,8,'#2A2533');
     g+=R(30,86,330,9,'#14111B')+person(195,86,.42,{seed:'pf'+o.id,wave:true})+crowd(r,156,'#0D0A12',17,true);break}
-  case 'festival':{g=sky(W,H,'#FF9466','#FFD6A6',id)+sun(312,44,20);g+=P('M60 112L195 34L330 112Z',C.t)+P('M195 34L330 112H258Z',C.td)+R(70,104,250,12,'#3A2430')+bunting(0,390,22,[C.m,C.teal,C.w,C.rose]);
+  case 'festival':{g=sky(W,H,'#F27E55','#FFC995',id)+sun(330,30,16);g+=P('M40 112L195 6L350 112Z',C.t)+P('M195 6L350 112H262Z',C.td)+R(52,104,286,12,'#3A2430')+bunting(-10,400,6,[C.m,C.teal,C.w,C.rose])+bunting(-10,400,40,[C.w,C.m,C.teal]);
     g+=palm(22,150,110,.7,6)+palm(372,150,96,.6,-8)+R(180,10,3,26,C.i)+P('M183 10l18 6l-18 6z',C.m);g+=crowd(r,156,'#3A2430',16,true);break}
   case 'theatre':{g=sky(W,H,'#2B2350','#7A5585',id)+stars(r,26,70);g+=E(195,124,150,20,'#1F1A33','opacity=".5"')+E(195,116,128,22,'#D8D0C2')+P('M85 116Q195 6 305 116Z','#F1ECE2');for(let k=-4;k<=4;k++)g+=P(`M${195+k*6} 32Q${195+k*22} 70 ${195+k*24} 114`,'none','stroke="#D2C9B9" stroke-width="2"');
     g+=R(110,98,170,7,'#FFD98A',3)+R(0,128,W,22,'#1F1A33');for(let k=0;k<7;k++)g+=person(30+k*55,150,.33,{seed:'th'+k});break}
