@@ -511,5 +511,15 @@ body.navless #nav{display:none}body.navless #app{--nav:0px}
 .winart{width:100%;max-width:330px;aspect-ratio:1.15}.winart svg{width:100%;height:100%;display:block}
 .win h1{font-size:28px;line-height:1.1;margin:18px 0 8px;max-width:16ch}.win p{color:var(--mut);margin:0;max-width:30ch}
 .winbtns{display:grid;gap:10px}
+
+.fbar{position:sticky;top:60px;z-index:4;background:var(--bg);padding:2px 20px 10px}.fbar .fchips{margin:0 -20px}
+.redit .btn.ghost{height:32px;padding:0 6px;color:var(--ink)}
+.tc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.tc .art{flex:none}
+#ptr{position:absolute;left:0;right:0;top:var(--sb);height:0;z-index:30;overflow:hidden;background:var(--soft2);transition:height .25s var(--ease)}
+#ptr .ptrroad{position:absolute;left:0;right:0;bottom:16px;height:4px;background:repeating-linear-gradient(90deg,#E2D6C4 0 12px,transparent 12px 20px)}
+#ptr .ptrbus{position:absolute;bottom:18px;width:40px;height:24px;left:8%;margin-left:-20px;transition:left .1s}
+#ptr .ptrtx{position:absolute;left:0;right:0;top:10px;text-align:center;font-size:12.5px;font-weight:600;color:var(--mut)}
+#ptr.go{height:86px!important}#ptr.go .ptrbus{animation:ptrdrive 1.1s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes ptrdrive{from{left:38%}to{left:115%}}
 </style>
 <style>body.sharedmode #nav,body.sharedmode #runbar{display:none!important}body.sharedmode #app{--nav:0px;--hb:0px}</style>

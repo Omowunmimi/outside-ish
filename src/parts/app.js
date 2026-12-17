@@ -17,7 +17,7 @@ const outLive=o=>!o.until||o.until>=TODAY;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const chevron=`<span class="chev">${''}</span>`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
-function windows(){const d=new Date(TODAY+'T12:00'),wd=d.getDay();const sat=wd===6?TODAY:wd===0?addDays(TODAY,-1):addDays(TODAY,6-wd);const nextMon=addDays(TODAY,((8-wd)%7)||7);return {today:[TODAY,TODAY],weekend:[sat,addDays(sat,1)],next:[nextMon,addDays(nextMon,6)]}}
+function windows(){const d=new Date(TODAY+'T12:00'),wd=d.getDay();const sat=wd===6?TODAY:wd===0?addDays(TODAY,-1):addDays(TODAY,6-wd);const nextMon=addDays(TODAY,((8-wd)%7)||7);const nm=new Date(d.getFullYear(),d.getMonth()+1,1),nme=new Date(d.getFullYear(),d.getMonth()+2,0);const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;return {today:[TODAY,TODAY],weekend:[sat,addDays(sat,1)],next:[nextMon,addDays(nextMon,6)],month:[iso(nm),iso(nme)]}}
 const inWin=(o,w)=>!o.eventId||(EV[o.eventId].start<=w[1]&&EV[o.eventId].end>=w[0]);
 const BIG=['ev-dettyfest','ev-flytime'];
 const SITE='https://outside-ish.vercel.app/';
@@ -138,9 +138,9 @@ function wireCommon(el){
 
 /* ---------- pages ---------- */
 const PAGES={};
-PAGES.all=(el,st)=>{const f=st.f||'all';const W=windows();const F=[['all','All'],['today','Today'],['weekend','This weekend'],['next','Next week']];
+PAGES.all=(el,st)=>{const f=st.f||'all';const W=windows();const F=[['all','All'],['today','Today'],['weekend','This weekend'],['next','Next week'],['month','Next month']];
   const list=liveOutings().filter(o=>f==='all'||inWin(o,W[f]));const ev=list.filter(o=>o.eventId),any=list.filter(o=>!o.eventId);
-  el.innerHTML=`<div class="top">${backBtn}<h1>Plans to steal</h1></div><div class="pad"><div class="fchips" role="group" aria-label="When">${F.map(([k,n])=>`<button class="fch" data-f="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div>
+  el.innerHTML=`<div class="top">${backBtn}<h1>Plans to steal</h1></div><div class="fbar"><div class="fchips" role="group" aria-label="When">${F.map(([k,n])=>`<button class="fch" data-f="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div><div class="pad">
   ${ev.length?`<p class="secth">${f==='all'?'Happening soon':'Happening then'}</p><div class="stag">${ev.map((o,i)=>planCard(o,null,i)).join('')}</div>`:(f!=='all'?`<p class="note">${ic('info',20)}<span>No dated events then, but these work any day.</span></p>`:'')}
   <p class="secth">Any day</p><div class="stag">${any.map((o,i)=>planCard(o,null,i)).join('')}</div><div style="height:24px"></div></div>`;
   wireBack(el);wirePlanCards(el);$$('[data-f]',el).forEach(b=>b.onclick=()=>{st.f=b.dataset.f;render(false)})};
@@ -232,8 +232,8 @@ function barcode(seed){const r=rng(seed);let x=0,g='';while(x<196){const w=1+Mat
 function receiptHTML(pl,{edit=false,when,print,saved,stamp}={}){const t=totals(pl);
   return `<div class="rcpt${print?' print':''}">${zig(false)}<div class="rin">${stamp?stampHTML(stamp):''}<div class="rart">${outingArt(sceneOf(pl))}</div>
   <div class="rlogo"><b>Outsideish</b><span>${esc(when||('Drafted '+fmtDate(pl.created)))}</span></div><h2>${esc(pl.name)}</h2>
-  ${edit?`<div class="editbar">${ic('edit',20)}<span>Drag ${ic('grip',16)} to reorder. Swap, remove or add stops.${saved?' This plan is saved, so changes save straight away.':''}</span></div>`:'<hr class="rule" style="margin:12px 0 0">'}
-  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}" style="--i:${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm sec" data-swap="${ix}">${ic('swap',18)}Swap</button><button class="btn sm sec" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
+  ${edit?`<div class="editbar">${ic('edit',20)}<span>Drag ${ic('grip',16)} to reorder. Change, remove or add stops.${saved?' This plan is saved, so changes save straight away.':''}</span></div>`:'<hr class="rule" style="margin:12px 0 0">'}
+  ${pl.stops.map((s,ix)=>{const i=stopInfo(s);return `<div class="rline${edit?' ed':''}" data-ix="${ix}" style="--i:${ix}"><span class="n">${ix+1}</span><span><b>${esc(i.name)}</b><small>${esc(i.sub)}</small>${i.time?`<small>About ${span(i.time)}</small>`:''}${edit?`<span class="redit"><button class="btn sm ghost" data-swap="${ix}">${ic('swap',18)}Change</button><button class="btn sm ghost" data-rm="${ix}" ${pl.stops.length<2?'disabled aria-disabled="true"':''}>${ic('remove',18)}Remove</button></span>`:''}</span><span class="c">${i.spend?money(i.spend):i.ev?'<small>Price TBC</small>':'<small>No estimate</small>'}</span>${edit?`<button class="grip" data-grip="${ix}" aria-label="Move ${esc(i.name)}. Use the up and down arrow keys.">${ic('grip',22)}</button>`:''}</div>`}).join('')}
   ${edit?`<button class="addrow" id="addStop"><span class="pl">${ic('add',22)}</span>Add a stop</button>`:''}
   <hr class="rule" style="margin:12px 0 8px">
   <div class="rtot"><span>Est. total per person</span><b>${money(t.spend)}</b></div>
@@ -251,7 +251,7 @@ PAGES.receipt=(el,st)=>{el.classList.add('tint');const pl=st.plan;const isSaved=
   $('#editT',el).onclick=()=>{st.edit=!st.edit;render(false);if(!st.edit)toast(isSaved?'Saved plan updated.':'Plan updated.')};
   const keepSaved=()=>{const i=S.savedPlans.findIndex(x=>x.id===pl.id);if(i>-1)commit(s=>s.savedPlans[i]=JSON.parse(JSON.stringify({...pl,saved:s.savedPlans[i].saved})))};
   $$('[data-rm]',el).forEach(b=>b.onclick=()=>{if(pl.stops.length<2)return;const ix=+b.dataset.rm;const gone=stopInfo(pl.stops[ix]).name;pl.stops.splice(ix,1);keepSaved();render(false);toast(`Removed ${gone}.`)});
-  $$('[data-swap]',el).forEach(b=>b.onclick=()=>openPicker('Swap this stop',s=>{pl.stops[+b.dataset.swap]=s;keepSaved();render(false);toast('Swapped.')}));
+  $$('[data-swap]',el).forEach(b=>b.onclick=()=>openPicker('Change this stop',s=>{pl.stops[+b.dataset.swap]=s;keepSaved();render(false);toast('Changed.')}));
   const ad=$('#addStop',el);if(ad)ad.onclick=()=>openPicker('Add a stop',s=>{pl.stops.push(s);keepSaved();render(false);toast('Added to the end.')});
   $('#saveP',el).onclick=()=>{const i=S.savedPlans.findIndex(x=>x.id===pl.id);if(i>-1)commit(s=>s.savedPlans.splice(i,1),'Removed from your Library.');else commit(s=>s.savedPlans.unshift(JSON.parse(JSON.stringify({...pl,saved:Date.now()}))),'Saved to your Library, on this phone.');render(false)};
   $('#mapP',el).onclick=()=>{if(onMap(pl))showPlanOnMap(pl)};
@@ -507,3 +507,13 @@ const tick=()=>{const d=new Date();$('#clock').textContent=`${d.getHours()%12||1
 render(false);
 {const h=location.hash.slice(1);if(h.startsWith('r-'))openShared(h);else if(!S.onboarded)onboarding(0)}
 if(PROD&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
+/* pull down to refresh: a danfo drives past, then the app reloads (new deploys come with it) */
+(()=>{const ptr=document.createElement('div');ptr.id='ptr';ptr.setAttribute('aria-hidden','true');ptr.innerHTML=`<div class="ptrroad"></div><svg class="ptrbus" viewBox="0 0 44 26"><rect x="3" y="4" width="38" height="16" rx="5" fill="#F5B700"/><rect x="3" y="12" width="38" height="3" fill="#2A1C16"/><rect x="7" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="15" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="23" y="7" width="6" height="4" rx="1" fill="#BFE3EA"/><rect x="32" y="6" width="7" height="6" rx="1.5" fill="#BFE3EA"/><rect x="8" y="1" width="16" height="3" rx="1" fill="#B8462F"/><circle cx="12" cy="20" r="3.6" fill="#2A1C16"/><circle cx="33" cy="20" r="3.6" fill="#2A1C16"/></svg><span class="ptrtx">Pull to refresh</span>`;$('#app').appendChild(ptr);
+  let y0=null,pull=0,busy=false;const MAX=86,GO=64;
+  const sc=e=>{const s=e.target.closest('#tabs > section, #tabs > div, .layer > *');return s};
+  document.addEventListener('touchstart',e=>{if(busy||$('#over').innerHTML||document.body.classList.contains('navless'))return;const s=e.target.closest('#tabs .tab, #tabs > *');if(!s||s.scrollTop>0||R0.stack.length||R0.tab==='explore'){y0=null;return}y0=e.touches[0].clientY;pull=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0===null||busy)return;const dy=e.touches[0].clientY-y0;if(dy<=0){pull=0;ptr.style.height='0px';$('#tabs').style.transform='';return}pull=Math.min(MAX,dy*.5);ptr.style.height=pull+'px';$('#tabs').style.transform=`translateY(${pull}px)`;ptr.classList.toggle('ready',pull>=GO);$('.ptrtx',ptr).textContent=pull>=GO?'Let go to refresh':'Pull to refresh';$('.ptrbus',ptr).style.left=(8+pull/MAX*30)+'%'},{passive:true});
+  document.addEventListener('touchend',()=>{if(y0===null||busy)return;y0=null;if(pull<GO){ptr.style.height='0px';$('#tabs').style.transition='transform .25s';$('#tabs').style.transform='';setTimeout(()=>$('#tabs').style.transition='',300);return}busy=true;ptr.classList.add('go');$('.ptrtx',ptr).textContent='Checking for updates...';
+    const done=()=>{if(PROD)location.reload();else{ptr.classList.remove('go','ready');ptr.style.height='0px';$('#tabs').style.transition='transform .25s';$('#tabs').style.transform='';setTimeout(()=>$('#tabs').style.transition='',300);busy=false;render(false);toast('You have the newest version.')}};
+    const up=(PROD&&navigator.serviceWorker)?navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}):Promise.resolve();Promise.all([up,new Promise(r=>setTimeout(r,1100))]).then(done)});
+})();
