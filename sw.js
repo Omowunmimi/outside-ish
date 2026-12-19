@@ -1,7 +1,7 @@
 // Outsideish service worker.
 // Pages: network first, so a new deploy shows up on the next visit; the cached copy is used offline.
 // Icons and fonts: cache first. Bump VERSION whenever index.html or the assets change.
-const VERSION = 'outsideish-v7-2026-12-17';
+const VERSION = 'outsideish-v8-2026-12-19';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/icon-maskable-512.png', '/assets/apple-touch-icon.png', '/assets/icon-32.png'];
 const FONTS = 'outsideish-fonts';
 
@@ -34,9 +34,17 @@ self.addEventListener('fetch', e => {
   if (url.origin !== self.location.origin) return;
 
   // Pages: network first, fall back to the cached app.
+  // If the network is slow or hanging, show the saved copy after 4 seconds and keep updating in the background.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('/index.html', copy)); return res; })
-      .catch(() => caches.match('/index.html')));
+    const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put('/index.html', copy)); } return res; });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(new Promise(resolve => {
+      let settled = false;
+      const useCache = () => caches.match('/index.html').then(hit => { if (hit && !settled) { settled = true; resolve(hit); } return hit; });
+      const timer = setTimeout(useCache, 4000);
+      net.then(res => { clearTimeout(timer); if (!settled) { settled = true; resolve(res); } })
+        .catch(() => { clearTimeout(timer); useCache().then(hit => { if (!hit && !settled) { settled = true; resolve(Response.error()); } }); });
+    }));
     return;
   }
 

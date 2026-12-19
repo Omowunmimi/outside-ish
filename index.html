@@ -36,7 +36,7 @@ a{color:var(--td)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body><script>window.OSX_PROD=true;document.body.className='prod'+(matchMedia('(max-width:560px), (pointer:coarse) and (max-width:900px)').matches?' bleed':'')</script>
 <style>
 body{background:#141011;overflow:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
@@ -2932,7 +2932,7 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-</script><script>window.OSX_PROD=true</script><script>{
+</script><script>{
 /* ---------- DATA: real places, sourced. Costs and times are Outsideish estimates. ---------- */
 const CHECKED = '17 Dec 2026';
 const HOODS = [
