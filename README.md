@@ -15,6 +15,8 @@ Events come from the outing pipeline API through `api/events.js`, a Vercel serve
 - The function asks for Lagos events from today up to 45 days ahead, drops cancelled ones, and turns each event into the app's format (`lib/events-map.js`). Illustration and moods are picked from words in the title and description.
 - Vercel caches the answer for an hour. Phones keep the last copy for offline use.
 - If the key is missing or the API is down, the app shows its built-in events and nothing breaks.
+- `api/places.js` searches the pipeline's open places directory (around central Lagos unless a location is sent). The app shows these under "More from the places directory" in search, clearly marked as unchecked, with hours, phone, website, Google Maps and the directory's attribution.
+- `api/suggest.js` returns the pipeline's ideas for a day: events plus places grouped by category. They appear as "Fresh ideas for today" under the plan results, with "Make a plan from these".
 
 ### Edit and build
 Edit the files in `src/parts`, then from the repo root run:
