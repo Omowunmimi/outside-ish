@@ -51,7 +51,7 @@ function buildCore(){
   // land
   const lands=[MAINLAND,...Object.values(ISLANDS)];
   lands.forEach(d=>g+=P(d,'#E2D4BD','transform="translate(-6 6)"'));
-  g+=P(MAINLAND,'#F3EADC');Object.entries(ISLANDS).forEach(([k,d])=>g+=P(d,k==='lagosIsland'?'#EDE6DA':'#F3EADC'));
+  g+=P(MAINLAND,'#F3EADC','data-land="core"');Object.entries(ISLANDS).forEach(([k,d])=>g+=P(d,k==='lagosIsland'?'#EDE6DA':'#F3EADC','data-land="core"'));
   for(let k=0;k<40;k++){const x=r()*1250,y=r()*CORE_H;g+=E(x,y,60+r()*110,30+r()*55,pick(r,['#EFE3D0','#F6EFE2','#EDE6D3']),'opacity=".8"')}
   // Third Mainland Bridge, Link Bridge, Falomo
   g+=P('M1438 0V1250C1438 1330 1520 1370 1650 1380','none','stroke="#CFC5B6" stroke-width="44"')+P('M1438 0V1250C1438 1330 1520 1370 1650 1380','none','stroke="#EFE8DC" stroke-width="34"')+P('M1438 0V1250C1438 1330 1520 1370 1650 1380','none','stroke="#fff" stroke-width="2" stroke-dasharray="14 12"');
@@ -143,7 +143,7 @@ function park(x0,y0,x1,y1,r){let g=R(x0,y0,x1-x0,y1-y0,'#CFE3BF',14)+R(x0+8,y0+8
   for(let k=0;k<3;k++)g+=mapPerson(cx-40+k*34,cy+(k%2?-22:24),pick(r,[C.t,C.m,C.teal]));return g}
 const NLAND='M0 0H1500C1520 250 1500 450 1470 600C1400 800 1000 960 880 1000H0Z';
 function buildNorth(){const r=rng('ikeja-map');let g='';const items=[];
-  g+=P(NLAND,'#E2D4BD','transform="translate(-6 6)"')+P(NLAND,'#F3EADC');
+  g+=P(NLAND,'#E2D4BD','transform="translate(-6 6)"')+P(NLAND,'#F3EADC','data-land="north"');
   for(let k=0;k<22;k++){const x=r()*1300,y=r()*900;g+=E(x,y,60+r()*110,30+r()*55,pick(r,['#EFE3D0','#F6EFE2','#EDE6D3']),'opacity=".8"')}
   // Third Mainland Bridge lands at Gbagada
   const tm='M1438 1000V560';g+=P(tm,'none','stroke="#CFC5B6" stroke-width="44"')+P(tm,'none','stroke="#EFE8DC" stroke-width="34"')+P(tm,'none','stroke="#fff" stroke-width="2" stroke-dasharray="14 12"');for(let y=640;y<1000;y+=80)g+=R(1414,y,48,6,'#CFC5B6',2);
@@ -171,7 +171,7 @@ const SLAND='M0 0H1305C1290 220 1230 470 1120 700H0Z';
 function buildSouth(){const r=rng('suru-map');let g='';const items=[];
   g+=`<defs><linearGradient id="sth" gradientUnits="userSpaceOnUse" x1="1300" y1="0" x2="1700" y2="0"><stop offset="0" stop-color="#4F9FAE" stop-opacity="0"/><stop offset="1" stop-color="#4F9FAE"/></linearGradient></defs>`+R(0,0,2900,700,'url(#sth)');
   for(let k=0;k<60;k++){const x=1250+r()*1650,y=r()*700;g+=R(x,y,14+r()*26,2.4,C.w,1.2,'opacity=".35"')}
-  g+=P(SLAND,'#E2D4BD','transform="translate(-6 6)"')+P(SLAND,'#F3EADC');
+  g+=P(SLAND,'#E2D4BD','transform="translate(-6 6)"')+P(SLAND,'#F3EADC','data-land="south"');
   for(let k=0;k<16;k++){const x=r()*1100,y=r()*680;g+=E(x,y,60+r()*110,30+r()*55,pick(r,['#EFE3D0','#F6EFE2','#EDE6D3']),'opacity=".8"')}
   const SR=[{n:'Funsho Williams Avenue',pts:[[205,0],[205,700]],w:46,major:true},{pts:[[470,0],[470,180]],w:40,major:true},{pts:[[700,0],[700,180]],w:20},{pts:[[900,0],[900,180]],w:18},{pts:[[1080,0],[1080,180]],w:16},
     {n:'Bode Thomas Street',pts:[[205,180],[1200,180]],w:22,major:true},{n:'Adeniran Ogunsanya Street',pts:[[205,400],[1110,400]],w:22,major:true},{pts:[[40,0],[0,40]],w:32,major:true}];

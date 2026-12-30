@@ -6,6 +6,15 @@ const { mapCatalogPlace } = require('../lib/catalog-map');
 const HOODS = { ikeja: [6.6018, 3.3515], gbagada: [6.5531, 3.3906], yaba: [6.5095, 3.3711], surulere: [6.4969, 3.3536],
   lagosisland: [6.4541, 3.3947], ikoyi: [6.4520, 3.4350], vi: [6.4281, 3.4219], lekki: [6.4474, 3.4723] };
 const PER_HOOD = 14;
+// Area names in an address. If the address names a different part of Lagos from where the pin sits, the pin is
+// probably wrong, so the place is left out. Areas outside the map leave it out too.
+const AREAS = [[/victoria island|\bv\.?i\b|oniru|adeola odeku|ajose adeogun|akin adesola|kofo abayomi|ozumba/i, 'vi'],
+  [/lagos island|\bmarina\b|broad street|idumota|balogun|obalende|onikan|tafawa balewa/i, 'lagosisland'],
+  [/ikoyi|awolowo road|bourdillon|parkview|banana island|osborne/i, 'ikoyi'], [/lekki|admiralty|chevron|ikate|elegushi|agungi|osapa/i, 'lekki'],
+  [/\bikeja\b|allen avenue|opebi|alausa|awolowo way|toyin street|oregun|adeniyi jones/i, 'ikeja'], [/gbagada|ifako|soluyi/i, 'gbagada'],
+  [/\byaba\b|akoka|sabo|ebute.?metta|herbert macaulay|alagomeji/i, 'yaba'], [/surulere|adeniran ogunsanya|bode thomas|ojuelegba|aguda|itire/i, 'surulere']];
+const ELSEWHERE = /\bajah\b|sangotedo|ikorodu|festac|agege|ikotun|egbeda|badagry|epe\b|ibeju|ojo\b|alimosho|ogba|ojodu|berger|magodo|ketu|ojota|maryland|ilupeju|mushin|oshodi|apapa|ajegunle|isolo|okota|ago palace|amuwo|abuja|ibadan|ogun state|ota\b/i;
+function addressAgrees(addr, hood) { const a = String(addr || ''); if (ELSEWHERE.test(a)) return false; const named = AREAS.filter(([re]) => re.test(a)).map(([, h]) => h); return !named.length || named.includes(hood); }
 function nearest(lat, lon) { let best = { hood: null, km: 1e9 }; for (const [h, [a, b]] of Object.entries(HOODS)) { const km = Math.hypot((lat - a) * 111, (lon - b) * 111 * Math.cos(a * Math.PI / 180)); if (km < best.km) best = { hood: h, km }; } return best; }
 
 module.exports = async (req, res) => {
@@ -22,8 +31,8 @@ module.exports = async (req, res) => {
     for (const [hood] of pages) {
       const items = all;
       // The API can return places outside the radius asked for, so file each place under its nearest neighbourhood
-      // and skip anything more than 3.5 km from all of them.
-      const mapped = items.map(r => mapCatalogPlace(r, hood)).filter(Boolean).map(p => { const n = nearest(p.lat, p.lon); return n.km <= 3.5 ? { ...p, hood: n.hood } : null; })
+      // and skip anything more than 3 km from all of them, or whose address names another area.
+      const mapped = items.map(r => mapCatalogPlace(r, hood)).filter(Boolean).map(p => { const n = nearest(p.lat, p.lon); return n.km <= 3 && addressAgrees(p.address, n.hood) ? { ...p, hood: n.hood } : null; })
         .filter(p => p && p.hood === hood && !seen.has(p.id) && !seen.has(base(p.name)));
       mapped.sort((a, b) => (b.confidence ?? 0.6) - (a.confidence ?? 0.6));
       const local = new Set(); for (let i = mapped.length - 1; i >= 0; i--) { const k = base(mapped[i].name); if (local.has(k)) mapped.splice(i, 1); else local.add(k); }
