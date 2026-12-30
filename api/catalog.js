@@ -27,7 +27,9 @@ module.exports = async (req, res) => {
     // address are often placed wrongly. Leave both out rather than put them in the wrong part of Lagos.
     const pts = {}; all.forEach(r => { const k = Number(r.lat).toFixed(5) + ',' + Number(r.lon).toFixed(5); pts[k] = (pts[k] || new Set()).add(String(r.source_id || r.name)); });
     const STREETY = /\d|\b(st|street|rd|road|way|wy|ave|avenue|close|cres|crescent|drive|dr|mall|centre|center|plaza|lane|ln|terminal|jetty)\b/i;
-    all = all.filter(r => STREETY.test(String(r.address || '')) && pts[Number(r.lat).toFixed(5) + ',' + Number(r.lon).toFixed(5)].size === 1);
+    // A one-word name that is just the street it sits on ("Bourdillon" on Bourdillon St) is not a place to go.
+    const justStreet = r => { const n = String(r.name || '').trim().toLowerCase(); return !/\s/.test(n) && String(r.address || '').toLowerCase().startsWith(n); };
+    all = all.filter(r => !justStreet(r) && STREETY.test(String(r.address || '')) && pts[Number(r.lat).toFixed(5) + ',' + Number(r.lon).toFixed(5)].size === 1);
     const base = n => n.toLowerCase().replace(/['’]/g, '').replace(/\b(lagos|ikeja|yaba|surulere|gbagada|ikoyi|lekki|vi|victoria island|island|phase 1|branch|outlet)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     for (const [hood] of pages) {
       const items = all;
