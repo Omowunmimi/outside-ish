@@ -9,6 +9,13 @@ Outsideish is a mobile-first PWA and web experience for discovering real places,
 - Sharing: a plan's link carries its stops in the address (`/#r-...`). On a phone, Share opens the system share menu; otherwise the link is copied.
 - Everything a person saves stays on their phone (localStorage). Nothing is synced.
 
+### Events feed
+Events come from the outing pipeline API through `api/events.js`, a Vercel serverless function. The app calls `/api/events`, never the pipeline directly, so the API key stays on the server.
+- Set the key in Vercel: Project → Settings → Environment Variables → `OUTING_API_KEY` (Production and Preview), then redeploy. Never put the key in the code or in this repo.
+- The function asks for Lagos events from today up to 45 days ahead, drops cancelled ones, and turns each event into the app's format (`lib/events-map.js`). Illustration and moods are picked from words in the title and description.
+- Vercel caches the answer for an hour. Phones keep the last copy for offline use.
+- If the key is missing or the API is down, the app shows its built-in events and nothing breaks.
+
 ### Edit and build
 Edit the files in `src/parts`, then from the repo root run:
 

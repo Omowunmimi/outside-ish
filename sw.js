@@ -1,7 +1,7 @@
 // Outsideish service worker.
 // Pages: network first, so a new deploy shows up on the next visit; the cached copy is used offline.
 // Icons and fonts: cache first. Bump VERSION whenever index.html or the assets change.
-const VERSION = 'outsideish-v8-2026-12-19';
+const VERSION = 'outsideish-v9-2026-12-30';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/icon-192.png', '/assets/icon-512.png', '/assets/icon-maskable-512.png', '/assets/apple-touch-icon.png', '/assets/icon-32.png'];
 const FONTS = 'outsideish-fonts';
 
@@ -32,6 +32,13 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+
+  // Live data (events feed): always ask the network, fall back to the last copy offline.
+  if (url.pathname.startsWith('/api/')) {
+    e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+      .catch(() => caches.match(req).then(hit => hit || new Response('{"events":[]}', {headers: {'content-type': 'application/json'}}))));
+    return;
+  }
 
   // Pages: network first, fall back to the cached app.
   // If the network is slow or hanging, show the saved copy after 4 seconds and keep updating in the background.

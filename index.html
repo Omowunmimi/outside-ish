@@ -4323,8 +4323,8 @@ function refreshSheet(pid){const sh=$('#over .sheet');if(!sh)return;const sc=$('
 function refreshTab(){if(R0.tab==='library')renderLibrary();if(R0.tab==='logs')renderLogs()}
 function openEvent(id){const e=EV[id];const o=OUTINGS.find(x=>x.eventId===id&&outLive(x));const sh=sheet(`<div class="pimg">${outingArt({id:e.id,scene:e.kind||'party'})}</div><span class="tag t">${ic('party',16)}${esc(evBadge({eventId:id}))}</span><h2 style="margin-top:8px;padding-right:50px">${esc(e.name)}</h2><div class="sub">${ic('clock',18)}${esc(e.when)}</div><div class="sub">${ic('pin',18)}${esc(e.where)}</div><div class="sub">${ic('coin',18)}${esc(e.price)}</div>
   ${o?`<button class="btn pri wide" id="evO" style="margin-top:16px">${ic('receipt',22)}Build a plan around it</button>`:''}${e.placeId?`<button class="btn sec wide" id="evP" style="margin-top:10px">About ${esc(PL[e.placeId].name)}</button>`:''}
-  <p class="note" style="margin-top:14px">${ic('info',20)}<span>From a published listing. Line-ups, prices and times can change, so check the organiser's page before you buy.</span></p>
-  <div class="grp"><h3>Link to this event</h3><ul class="links"><li><a href="${esc(e.link.u)}" target="_blank" rel="noopener">${ic('link',24)}<span>${esc(e.link.t)}<small>No official ticket link published yet</small></span>${ic('next',14)}</a></li></ul></div>`,{label:e.name});
+  <p class="note" style="margin-top:14px">${ic('info',20)}<span>${e.fromApi?`From our events feed${e.source?` (${esc(e.source)})`:''}${e.checked?`, last checked ${esc(fmtDate(e.checked))}`:''}.`:'From a published listing.'} Line-ups, prices and times can change, so check the organiser's page before you buy.</span></p>
+  ${e.link?`<div class="grp"><h3>Link to this event</h3><ul class="links"><li><a href="${esc(e.link.u)}" target="_blank" rel="noopener">${ic('link',24)}<span>${esc(e.link.t)}<small>${e.fromApi?'Opens the organiser or ticket page':'No official ticket link published yet'}</small></span>${ic('next',14)}</a></li></ul></div>`:''}`,{label:e.name});
   const a=$('#evP',sh);if(a)a.onclick=()=>openPlace(e.placeId);const b=$('#evO',sh);if(b)b.onclick=()=>{closeAll();go('receipt',{plan:planFromOuting(o),mode:'draft',fresh:true})}}
 
 /* ---------- explore (map) ---------- */
@@ -4431,5 +4431,15 @@ if(PROD&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.contr
     const done=()=>{if(PROD)location.reload();else{ptr.classList.remove('go','ready');ptr.style.height='0px';$('#tabs').style.transition='transform .25s';$('#tabs').style.transform='';setTimeout(()=>$('#tabs').style.transition='',300);busy=false;render(false);toast('You have the newest version.')}};
     const up=(PROD&&navigator.serviceWorker)?navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}):Promise.resolve();Promise.all([up,new Promise(r=>setTimeout(r,1100))]).then(done)});
 })();
+/* Events feed: /api/events on the live site (the key stays on the server). Saved on the phone for offline use. */
+const EVKEY=KEY+'.events';
+const normT=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function addEvents(list){let n=0;(list||[]).forEach(e=>{if(!e||!e.id||!e.name||!/^\d{4}-\d{2}-\d{2}$/.test(e.start||'')||EV[e.id]||e.end<TODAY)return;const k=normT(e.name);
+  if(EVENTS.some(x=>{const xk=normT(x.name);return xk===k||(x.start<=e.end&&x.end>=e.start&&(xk.includes(k)||k.includes(xk)))}))return;
+  if(!MOODS.some(m=>(e.moods||[]).includes(m.id)))e.moods=['social'];EVENTS.push(e);EV[e.id]=e;n++});return n}
+function refreshAfterEvents(){if(!R0.stack.length&&R0.tab==='discover'&&!$('#over').innerHTML)renderDiscover();else if(R0.stack.length&&R0.stack[R0.stack.length-1].kind==='all'&&!$('#over').innerHTML)render(false)}
+(()=>{try{const c=JSON.parse(localStorage.getItem(EVKEY)||'null');if(c&&c.events&&Date.now()-c.at<7*864e5&&addEvents(c.events))refreshAfterEvents()}catch(e){}
+  if(!PROD||!window.fetch)return;
+  fetch('/api/events',{headers:{accept:'application/json'}}).then(r=>r.ok?r.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;try{localStorage.setItem(EVKEY,JSON.stringify({at:Date.now(),events:d.events}))}catch(e){}if(addEvents(d.events))refreshAfterEvents()}).catch(()=>{})})();
 
 }</script></body></html>
