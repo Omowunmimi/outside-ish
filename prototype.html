@@ -4465,7 +4465,7 @@ const CATKEY=KEY+'.catalog';
 const HOODGEO={ikeja:[6.6018,3.3515],gbagada:[6.5531,3.3906],yaba:[6.5095,3.3711],surulere:[6.4969,3.3536],lagosisland:[6.4541,3.3947],ikoyi:[6.4520,3.4350],vi:[6.4281,3.4219],lekki:[6.4474,3.4723]};
 function hoodFrames(){const F={};Object.keys(HOODGEO).forEach(h=>{const ps=PLACES.filter(p=>p.hood===h&&p.map&&!p.dir&&p.cat!=='beach');if(!ps.length)return;const cx=ps.reduce((s,p)=>s+p.map.x,0)/ps.length,cy=ps.reduce((s,p)=>s+p.map.y,0)/ps.length;
   const r=Math.max(140,Math.min(320,Math.max(...ps.map(p=>Math.hypot(p.map.x-cx,p.map.y-cy)))+60));F[h]={cx,cy,r}});return F}
-function dirPlace(d,F){if(!d||!d.id||PL[d.id]||!HD[d.hood]||!CATS[d.cat])return null;const g=HOODGEO[d.hood],f=F[d.hood];
+function dirPlace(d,F){if(!d||!d.id||PL[d.id]||!HD[d.hood]||!CATS[d.cat])return null;const dn=normT(d.name).replace(/\b(lagos|the|restaurant|lounge|museum|park)\b/g,'').trim();if(dn.length>2&&PLACES.some(q=>{const qn=normT(q.name).replace(/\b(lagos|the|restaurant|lounge|museum|park)\b/g,'').trim();return qn.length>2&&(qn.includes(dn)||dn.includes(qn))}))return null;const g=HOODGEO[d.hood],f=F[d.hood];
   let map=null;if(f&&g){const kx=(d.lon-g[1])*111*Math.cos(g[0]*Math.PI/180),ky=(g[0]-d.lat)*111;let x=f.cx+kx*f.r/2.5,y=f.cy+ky*f.r/2.5;const dd=Math.hypot(x-f.cx,y-f.cy);if(dd>f.r){x=f.cx+(x-f.cx)*f.r/dd;y=f.cy+(y-f.cy)*f.r/dd}
     for(let k=0;k<12&&PLACES.some(p=>p.map&&Math.hypot(p.map.x-x,p.map.y-y)<46);k++){x+=Math.cos(k*2.4)*30;y+=Math.sin(k*2.4)*30}map={x:Math.round(x),y:Math.round(y)}}
   return {id:d.id,dir:true,name:d.name,hood:d.hood,area:d.address||HD[d.hood].name,cat:d.cat,moods:(d.moods||['social']).filter(m=>MD[m]),ints:[],
