@@ -13,19 +13,25 @@ module.exports = async (req, res) => {
     const seen = new Set(), places = [];
     const pages = await Promise.all(Object.entries(HOODS).map(([hood, [lat, lon]]) =>
       call('/places', { lat, lon, radius_km: 2.5, limit: 100 }).then(p => [hood, p.items || []]).catch(() => [hood, []])));
-    const all = pages.flatMap(([, items]) => items);
+    let all = pages.flatMap(([, items]) => items);
+    // Data quality: several places sharing one exact point are placeholder locations, and places with no street
+    // address are often placed wrongly. Leave both out rather than put them in the wrong part of Lagos.
+    const pts = {}; all.forEach(r => { const k = Number(r.lat).toFixed(5) + ',' + Number(r.lon).toFixed(5); pts[k] = (pts[k] || new Set()).add(String(r.source_id || r.name)); });
+    all = all.filter(r => String(r.address || '').trim().length > 3 && pts[Number(r.lat).toFixed(5) + ',' + Number(r.lon).toFixed(5)].size === 1);
+    const base = n => n.toLowerCase().replace(/['’]/g, '').replace(/\b(lagos|ikeja|yaba|surulere|gbagada|ikoyi|lekki|vi|victoria island|island|phase 1|branch|outlet)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
     for (const [hood] of pages) {
       const items = all;
       // The API can return places outside the radius asked for, so file each place under its nearest neighbourhood
       // and skip anything more than 3.5 km from all of them.
       const mapped = items.map(r => mapCatalogPlace(r, hood)).filter(Boolean).map(p => { const n = nearest(p.lat, p.lon); return n.km <= 3.5 ? { ...p, hood: n.hood } : null; })
-        .filter(p => p && p.hood === hood && !seen.has(p.id) && !seen.has(p.name.toLowerCase()));
+        .filter(p => p && p.hood === hood && !seen.has(p.id) && !seen.has(base(p.name)));
       mapped.sort((a, b) => (b.confidence ?? 0.6) - (a.confidence ?? 0.6));
+      const local = new Set(); for (let i = mapped.length - 1; i >= 0; i--) { const k = base(mapped[i].name); if (local.has(k)) mapped.splice(i, 1); else local.add(k); }
       // Keep a mix: take one of each category in turn until the neighbourhood is full.
       const byCat = {}; mapped.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
       const picked = []; let added = true;
       while (picked.length < PER_HOOD && added) { added = false; for (const c of Object.keys(byCat)) { const p = byCat[c].shift(); if (p && picked.length < PER_HOOD) { picked.push(p); added = true; } } }
-      picked.forEach(p => { seen.add(p.id); seen.add(p.name.toLowerCase()); delete p.confidence; places.push(p); });
+      picked.forEach(p => { seen.add(p.id); seen.add(base(p.name)); delete p.confidence; places.push(p); });
     }
     if (!places.length && pages.every(([, i]) => !i.length)) throw Object.assign(new Error('The places API returned nothing'), { status: 502 });
     res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
