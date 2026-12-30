@@ -256,7 +256,8 @@ function hoodArt(id){const W=300,H=190;let g='';const base=160;
   if(id==='ebute'){g=sky(W,H,'#E2EEE4','#FFF6EE','he');g+=bldg(20,140,110,80,{seed:'e1',roof:'pitch',roofc:C.zinc,balcony:true,shop:false,wall:'#F3C4C0'})+bldg(140,140,90,70,{seed:'e2',roof:'pitch',roofc:C.t,shop:false,wall:'#F6E3C6'});g+=R(0,140,W,50,C.walk)+R(0,160,W,4,C.zincD)+R(0,172,W,4,C.zincD);for(let x=0;x<W;x+=16)g+=R(x,158,6,20,C.brown,1);g+=R(150,120,130,36,C.t,6)+R(150,138,130,4,C.m)+[0,1,2,3].map(k=>R(160+k*30,126,20,10,C.glass,2)).join('')}
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${g}</svg>`}
 /* place header scenes, by category and seeded per place */
-function placeArt(p){const r=rng(p.id);const W=390,H=170;let g='';const base=150;
+function placeArt(p){if(p.dir&&p.cat==='music')return outingArt({id:p.id,scene:'dj'});return placeArt0(p)}
+function placeArt0(p){const r=rng(p.id);const W=390,H=170;let g='';const base=150;
   if(p.id==='lagoon-front'){g=sky(W,H,'#FFD9B8','#FFF4E8','pa'+p.id)+sun(300,50,22)+water(0,90,W,80,'pw'+p.id)+thirdMainland(100,W)+canoe(120,140,.8)+tree(20,160,26)+person(70,165,.6,{seed:'lf',hair:'braids',top:C.t})+person(95,165,.6,{seed:'lf2',hair:'low',top:C.teal})}
   else if(p.id==='link-bridge'){g=sky(W,H,'#BFE5EA','#FFF1E2','pa'+p.id)+water(0,100,W,70,'pw'+p.id)+cableBridge(0,96,W,.9)+person(120,96,.42,{seed:'lb1',top:C.t})+person(150,96,.42,{seed:'lb2',top:C.m,hair:'cap'})}
   else if(p.cat==='food'){g=sky(W,H,'#FFE1C2','#FFF6EE','pa'+p.id)+skyline(W,110,'#EBD5C4','ps'+p.id)+bldg(20,base,150,100,{seed:p.id,roof:pick(r,['pitch','parapet']),awn:pick(r,[C.t,C.teal,C.m]),sign:p.name.toUpperCase().slice(0,16),signc:C.cr,signt:C.t})+R(0,base,W,30,C.walk)+stall(230,base+4,.8,pick(r,[C.t,C.teal]),C.m)+E(320,base-8,24,10,C.i)+E(320,base-14,20,6,C.amala)+person(190,base+10,.6,{seed:p.id+'a'})+person(290,base+12,.62,{seed:p.id+'b',hair:'gele',dress:true})}

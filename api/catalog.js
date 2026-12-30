@@ -1,0 +1,28 @@
+// GET /api/catalog: directory places around each Outsideish neighbourhood, sorted into the app's categories.
+// One upstream call per neighbourhood, cached at Vercel's edge for a day.
+const { call, fail } = require('../lib/pipeline');
+const { mapCatalogPlace } = require('../lib/catalog-map');
+
+const HOODS = { ikeja: [6.6018, 3.3515], gbagada: [6.5531, 3.3906], yaba: [6.5095, 3.3711], surulere: [6.4969, 3.3536],
+  lagosisland: [6.4541, 3.3947], ikoyi: [6.4520, 3.4350], vi: [6.4281, 3.4219], lekki: [6.4474, 3.4723] };
+const PER_HOOD = 14;
+
+module.exports = async (req, res) => {
+  try {
+    const seen = new Set(), places = [];
+    const pages = await Promise.all(Object.entries(HOODS).map(([hood, [lat, lon]]) =>
+      call('/places', { lat, lon, radius_km: 2.5, limit: 100 }).then(p => [hood, p.items || []]).catch(() => [hood, []])));
+    for (const [hood, items] of pages) {
+      const mapped = items.map(r => mapCatalogPlace(r, hood)).filter(p => p && !seen.has(p.id) && !seen.has(p.name.toLowerCase()));
+      mapped.sort((a, b) => (b.confidence ?? 0.6) - (a.confidence ?? 0.6));
+      // Keep a mix: take one of each category in turn until the neighbourhood is full.
+      const byCat = {}; mapped.forEach(p => (byCat[p.cat] = byCat[p.cat] || []).push(p));
+      const picked = []; let added = true;
+      while (picked.length < PER_HOOD && added) { added = false; for (const c of Object.keys(byCat)) { const p = byCat[c].shift(); if (p && picked.length < PER_HOOD) { picked.push(p); added = true; } } }
+      picked.forEach(p => { seen.add(p.id); seen.add(p.name.toLowerCase()); delete p.confidence; places.push(p); });
+    }
+    if (!places.length && pages.every(([, i]) => !i.length)) throw Object.assign(new Error('The places API returned nothing'), { status: 502 });
+    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+    return res.status(200).json({ updated: new Date().toISOString(), count: places.length, places });
+  } catch (err) { return fail(res, err); }
+};
